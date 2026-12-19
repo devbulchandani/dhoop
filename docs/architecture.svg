@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="arch-title arch-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="arch-title">Dhoop architecture: a React and Vite SPA in the browser calls one public AWS Lambda Function URL over HTTPS; that single Lambda serves the SPA HTML, exposes the JSON API, runs the NOAA solar and obstruction engine, reads and writes one DynamoDB table named DhoopSpots, and logs to CloudWatch. Stack dhoop, region ap-south-1.</title>
+  <desc id="arch-desc">Diagram in four parts. One: the browser runs a React and Vite single-page app with self-hosted Fraunces and DM Sans; it holds no AWS credentials. An HTTPS call goes to a Lambda Function URL with AuthType NONE. Two: the Function URL invokes one AWS Lambda named dhoop-api — Node.js 22, arm64, 512 MB memory, 10 second timeout — running a Hono app that serves the SPA HTML at / and the SPA fallback, serves JSON under /api/*, and computes sun windows with a clear-sky NOAA solar position model and an opposite-wall obstruction calculation. Three: the Lambda reads and writes the on-demand DynamoDB table DhoopSpots, partitioned by spotId (S), in ap-south-1; items mirror the Spot shape. Four: the Lambda writes request logs to CloudWatch Logs group /aws/lambda/dhoop-api with 14-day retention; logs contain method, path and status only, never bodies. Trust boundary notes: the app is public by design with no sign-in, so anyone with the URL shares one workspace; the Lambda execution role's inline policy grants only GetItem, PutItem, UpdateItem, DeleteItem, Query and Scan on the DhoopSpots table, SAM also attaches the AWS managed AWSLambdaBasicExecutionRole so the function can write to CloudWatch Logs, and the public Function URL is allowed by a Lambda resource-based policy with AuthType NONE, not by the inline role policy; DynamoDB credentials never reach the browser. Stack name dhoop, region ap-south-1. No live metrics are shown.</desc>
+  <defs>
+    <style>
+      .d { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; fill: #1F2933; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif; fill: #1F2933; }
+      .m { font-family: "SF Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; fill: #1F2933; }
+      .muted { fill: #4A5560; }
+      .soft { fill: #5B6470; }
+      .amber-text { fill: #8C4A0C; }
+      .slate-text { fill: #35505C; }
+      .rule { stroke: #D9D0BE; stroke-width: 1; }
+      .flow { stroke: #B45309; stroke-width: 2; fill: none; }
+      .flow-slate { stroke: #4B6572; stroke-width: 2; fill: none; }
+      .label { font-family: "SF Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 10.5px; fill: #8C4A0C; font-weight: 700; letter-spacing: 0.3px; }
+      .label-slate { font-family: "SF Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #35505C; font-weight: 700; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B6572"/>
+    </marker>
+  </defs>
+
+  <!-- Paper -->
+  <rect x="0" y="0" width="1200" height="660" fill="#F4EFE5"/>
+
+  <!-- Header -->
+  <text x="56" y="52" class="m amber-text" font-size="11.5" letter-spacing="1.8" font-weight="700">DHOOP · SYSTEM ARCHITECTURE</text>
+  <text x="56" y="94" class="d" font-size="36" font-weight="600">One Lambda, one table. Clear-sky answers.</text>
+  <text x="56" y="126" class="s muted" font-size="15">Dhoop is one responsive SPA: the same Lambda serves its HTML, computes the sun windows, and stores saved spots.</text>
+  <rect x="892" y="42" width="110" height="30" rx="15" fill="#FBF8F1" stroke="#DED5C3"/>
+  <text x="947" y="62" class="m" font-size="12" text-anchor="middle">stack: dhoop</text>
+  <rect x="1010" y="42" width="150" height="30" rx="15" fill="#FBF8F1" stroke="#DED5C3"/>
+  <text x="1085" y="62" class="m" font-size="12" text-anchor="middle">region: ap-south-1</text>
+  <line x1="56" y1="148" x2="1160" y2="148" class="rule"/>
+  <line x1="56" y1="148" x2="112" y2="148" stroke="#B45309" stroke-width="3"/>
+
+  <!-- 01 · Browser -->
+  <rect x="40" y="190" width="204" height="210" rx="14" fill="#FBF8F1" stroke="#D9D0BE" stroke-width="1.2"/>
+  <text x="60" y="216" class="m amber-text" font-size="11" letter-spacing="1.2" font-weight="700">01 · CLIENT</text>
+  <text x="60" y="247" class="d" font-size="25" font-weight="600">Browser</text>
+  <text x="60" y="271" class="s" font-size="13.5" font-weight="600">React + Vite SPA</text>
+  <text x="60" y="299" class="s muted" font-size="13">Self-hosted Fraunces</text>
+  <text x="60" y="318" class="s muted" font-size="13">+ DM Sans · single-file</text>
+  <text x="60" y="337" class="s muted" font-size="13">HTML bundle.</text>
+  <text x="60" y="356" class="s muted" font-size="13">No AWS credentials.</text>
+  <rect x="60" y="368" width="164" height="24" rx="12" fill="#EAF0F2"/>
+  <text x="142" y="384" class="m slate-text" font-size="11" text-anchor="middle">fetch + DOM only</text>
+
+  <!-- Arrow: HTTPS -->
+  <text x="265" y="286" class="label" text-anchor="middle">HTTPS</text>
+  <line x1="244" y1="302" x2="284" y2="302" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- Function URL -->
+  <rect x="286" y="246" width="154" height="112" rx="12" fill="#FFFDF9" stroke="#B45309" stroke-width="1.4"/>
+  <text x="363" y="268" class="m amber-text" font-size="10" letter-spacing="1.2" text-anchor="middle" font-weight="700">ENTRY POINT</text>
+  <text x="363" y="291" class="d" font-size="20" text-anchor="middle" font-weight="600">Function URL</text>
+  <text x="363" y="312" class="m" font-size="12" text-anchor="middle">AuthType: NONE</text>
+  <text x="363" y="332" class="s muted" font-size="12" text-anchor="middle">HTTPS · public</text>
+
+  <!-- Arrow: invoke -->
+  <text x="465" y="288" class="label" text-anchor="middle">invoke</text>
+  <line x1="440" y1="302" x2="488" y2="302" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- 02 · Lambda -->
+  <rect x="490" y="172" width="372" height="286" rx="16" fill="#FFFDF8" stroke="#B45309" stroke-width="1.6"/>
+  <text x="514" y="200" class="m amber-text" font-size="11" letter-spacing="1.2" font-weight="700">02 · COMPUTE</text>
+  <text x="514" y="235" class="d" font-size="30" font-weight="600">dhoop-api</text>
+  <text x="838" y="204" class="m muted" font-size="11" text-anchor="end">single Lambda</text>
+  <text x="514" y="259" class="s" font-size="13" font-weight="600">One AWS Lambda · Node.js 22 · arm64</text>
+  <text x="514" y="278" class="s muted" font-size="12.5">512 MB memory · 10 s timeout · esbuild bundle</text>
+  <line x1="514" y1="292" x2="838" y2="292" stroke="#E7DECC"/>
+
+  <text x="514" y="316" class="s" font-size="13.5" font-weight="700">Hono app — one handler, two jobs</text>
+  <text x="514" y="336" class="s muted" font-size="13">Serves the SPA HTML at / and SPA fallback</text>
+  <text x="514" y="355" class="s muted" font-size="13">JSON API at /api/* (unknown → JSON 404)</text>
+
+  <text x="514" y="384" class="s" font-size="13.5" font-weight="700">NOAA clear-sky solar + obstruction engine</text>
+  <text x="514" y="404" class="s muted" font-size="13">Sun position → opposite-wall elevation</text>
+  <text x="514" y="423" class="s muted" font-size="13">→ sun / shade / night → timed sun windows</text>
+  <text x="514" y="443" class="m amber-text" font-size="10.5">pure functions · no weather or network</text>
+
+  <!-- 03 · DynamoDB -->
+  <text x="888" y="206" class="label-slate" text-anchor="middle">read /</text>
+  <text x="888" y="218" class="label-slate" text-anchor="middle">write</text>
+  <line x1="864" y1="226" x2="912" y2="226" class="flow-slate" marker-end="url(#arrow-slate)"/>
+  <rect x="916" y="166" width="244" height="118" rx="14" fill="#EDF3F4" stroke="#9FB9C3" stroke-width="1.3"/>
+  <text x="936" y="190" class="m slate-text" font-size="11" letter-spacing="1.2" font-weight="700">03 · DATA</text>
+  <text x="936" y="217" class="d" font-size="23" font-weight="600">DynamoDB</text>
+  <text x="936" y="241" class="m" font-size="12.5" font-weight="700">DhoopSpots · PK spotId (S)</text>
+  <text x="936" y="261" class="s slate-text" font-size="12.5">On-demand · items mirror Spot</text>
+
+  <!-- 04 · CloudWatch -->
+  <text x="888" y="374" class="label-slate" text-anchor="middle">logs</text>
+  <line x1="864" y1="388" x2="912" y2="388" class="flow-slate" marker-end="url(#arrow-slate)"/>
+  <rect x="916" y="326" width="244" height="116" rx="14" fill="#FBF8F1" stroke="#D9D0BE" stroke-width="1.2"/>
+  <text x="936" y="350" class="m amber-text" font-size="11" letter-spacing="1.2" font-weight="700">04 · OBSERVABILITY</text>
+  <text x="936" y="374" class="m" font-size="12.5" font-weight="700">/aws/lambda/dhoop-api</text>
+  <text x="936" y="396" class="s muted" font-size="12.5">CloudWatch Logs · kept 14 days</text>
+  <text x="936" y="415" class="s muted" font-size="12.5">method · path · status only</text>
+  <text x="936" y="433" class="s muted" font-size="12.5">no request or response bodies</text>
+
+  <!-- Trust boundary / least privilege -->
+  <rect x="40" y="480" width="1120" height="140" rx="14" fill="#FBF8F1" stroke="#DED5C3"/>
+  <text x="60" y="506" class="m amber-text" font-size="11" letter-spacing="1.6" font-weight="700">TRUST BOUNDARY &amp; LEAST PRIVILEGE</text>
+  <line x1="412" y1="524" x2="412" y2="606" stroke="#E7DECC"/>
+  <line x1="776" y1="524" x2="776" y2="606" stroke="#E7DECC"/>
+
+  <text x="60" y="535" class="d" font-size="17" font-weight="600">Public by design.</text>
+  <text x="60" y="559" class="s muted" font-size="12.8">No sign-in and no per-user accounts.</text>
+  <text x="60" y="579" class="s muted" font-size="12.8">Anyone with the URL shares one workspace,</text>
+  <text x="60" y="599" class="s muted" font-size="12.8">so every saved edit is visible to all.</text>
+
+  <text x="432" y="535" class="d" font-size="17" font-weight="600">Table-only IAM policy.</text>
+  <text x="432" y="559" class="s muted" font-size="12.8">GetItem · PutItem · UpdateItem ·</text>
+  <text x="432" y="579" class="s muted" font-size="12.8">DeleteItem · Query · Scan — on DhoopSpots</text>
+  <text x="432" y="599" class="s muted" font-size="12.8">only. A resource policy allows the public URL.</text>
+
+  <text x="796" y="535" class="d" font-size="17" font-weight="600">Secrets stay server-side.</text>
+  <text x="796" y="559" class="s muted" font-size="12.8">DynamoDB credentials live in the Lambda</text>
+  <text x="796" y="579" class="s muted" font-size="12.8">execution role; the browser only calls the</text>
+  <text x="796" y="599" class="s muted" font-size="12.8">HTTPS Function URL (AuthType NONE).</text>
+
+  <!-- Footer -->
+  <text x="40" y="644" class="m soft" font-size="10.5">dhoop · deterministic NOAA clear-sky model · illustrative diagram, not to scale</text>
+  <text x="1160" y="644" class="m soft" font-size="10.5" text-anchor="end">AWS SAM · stack dhoop · ap-south-1</text>
+</svg>

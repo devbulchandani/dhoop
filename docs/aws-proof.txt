@@ -1,0 +1,289 @@
+DHOOP — LIVE AWS & VERIFICATION PROOF
+=====================================
+Generated: 2026-12-19T18:56:41Z (UTC) · 2026-12-20T00:26:41+0530 (IST)
+Region: ap-south-1 (Mumbai)   Stack: dhoop   Live URL: https://iwnn62f6llwzqfbogfx4kpohqu0hzdyx.lambda-url.ap-south-1.on.aws
+No credentials, session tokens, or secret values are included in this file.
+
+1. CLOUDFORMATION STACK (aws cloudformation describe-stacks --stack-name dhoop --region ap-south-1)
+-------------------------------------------------------------------------------------------------
+{
+    "StackName": "dhoop",
+    "StackStatus": "UPDATE_COMPLETE",
+    "CreationTime": "2026-12-19T17:32:27.977000+00:00",
+    "LastUpdatedTime": "2026-12-19T18:48:11.822000+00:00",
+    "Outputs": [
+        {
+            "OutputKey": "TableName",
+            "OutputValue": "DhoopSpots",
+            "Description": "DynamoDB table holding saved spots"
+        },
+        {
+            "OutputKey": "FunctionName",
+            "OutputValue": "dhoop-api",
+            "Description": "Lambda function name"
+        },
+        {
+            "OutputKey": "LiveUrl",
+            "OutputValue": "https://iwnn62f6llwzqfbogfx4kpohqu0hzdyx.lambda-url.ap-south-1.on.aws/",
+            "Description": "Public HTTPS Function URL for the Dhoop app (used by seed/smoke/QA)"
+        },
+        {
+            "OutputKey": "Region",
+            "OutputValue": "ap-south-1",
+            "Description": "Region the stack is deployed in"
+        },
+        {
+            "OutputKey": "StackName",
+            "OutputValue": "dhoop",
+            "Description": "CloudFormation stack name"
+        }
+    ]
+}
+
+2. STACK RESOURCES (aws cloudformation describe-stack-resources --stack-name dhoop --region ap-south-1)
+--------------------------------------------------------------------------------------------------------
+[
+    {
+        "LogicalId": "DhoopFunction",
+        "Type": "AWS::Lambda::Function",
+        "Status": "UPDATE_COMPLETE"
+    },
+    {
+        "LogicalId": "DhoopFunctionLogGroup",
+        "Type": "AWS::Logs::LogGroup",
+        "Status": "UPDATE_COMPLETE"
+    },
+    {
+        "LogicalId": "DhoopFunctionRole",
+        "Type": "AWS::IAM::Role",
+        "Status": "UPDATE_COMPLETE"
+    },
+    {
+        "LogicalId": "DhoopFunctionURLInvokeAllowPublicAccess",
+        "Type": "AWS::Lambda::Permission",
+        "Status": "CREATE_COMPLETE"
+    },
+    {
+        "LogicalId": "DhoopFunctionUrl",
+        "Type": "AWS::Lambda::Url",
+        "Status": "CREATE_COMPLETE"
+    },
+    {
+        "LogicalId": "DhoopFunctionUrlPublicPermissions",
+        "Type": "AWS::Lambda::Permission",
+        "Status": "CREATE_COMPLETE"
+    },
+    {
+        "LogicalId": "DhoopSpotsTable",
+        "Type": "AWS::DynamoDB::Table",
+        "Status": "UPDATE_COMPLETE"
+    }
+]
+
+3. LAMBDA CONFIGURATION (aws lambda get-function-configuration --function-name dhoop-api --region ap-south-1)
+--------------------------------------------------------------------------------------------------------------
+{
+  "FunctionName": "dhoop-api",
+  "Runtime": "nodejs22.x",
+  "Architectures": [
+    "arm64"
+  ],
+  "MemorySize": 512,
+  "Timeout": 10,
+  "Handler": "index.handler",
+  "Environment": {
+    "Variables": {
+      "TABLE_NAME": "DhoopSpots",
+      "LOG_LEVEL": "info"
+    }
+  },
+  "RoleName": "dhoop-DhoopFunctionRole-qaCzL4STnZi2",
+  "LastModified": "2026-12-19T18:48:15.000+0000",
+  "CodeSha256": "NUPL517GBqMjQIFc4DxnC0OnBTPPRu31zdRP+PARe1Q="
+}
+
+4. PUBLIC FUNCTION URL (aws lambda get-function-url-config --function-name dhoop-api --region ap-south-1)
+-----------------------------------------------------------------------------------------------------------
+{
+  "FunctionUrl": "https://iwnn62f6llwzqfbogfx4kpohqu0hzdyx.lambda-url.ap-south-1.on.aws/",
+  "AuthType": "NONE",
+  "Cors": null,
+  "InvokeMode": "BUFFERED"
+}
+
+5. IAM ROLE POLICY (role: dhoop-DhoopFunctionRole-qaCzL4STnZi2)
+---------------------------------
+Attached AWS-managed policies (log writes only):
+[
+    {
+        "PolicyName": "AWSLambdaBasicExecutionRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+    }
+]
+
+Inline policy (all DynamoDB permissions; table ARN only):
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:PutItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:Query",
+                "dynamodb:Scan"
+            ],
+            "Resource": "arn:aws:dynamodb:ap-south-1:894461833328:table/DhoopSpots",
+            "Effect": "Allow"
+        }
+    ]
+}
+
+6. DYNAMODB TABLE DhoopSpots (aws dynamodb describe-table --table-name DhoopSpots --region ap-south-1)
+----------------------------------------------------------------------------------------------------------
+{
+    "TableName": "DhoopSpots",
+    "TableStatus": "ACTIVE",
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+        {
+            "AttributeName": "spotId",
+            "KeyType": "HASH"
+        }
+    ],
+    "AttributeDefinitions": [
+        {
+            "AttributeName": "spotId",
+            "AttributeType": "S"
+        }
+    ],
+    "TableArn": "arn:aws:dynamodb:ap-south-1:894461833328:table/DhoopSpots"
+}
+
+Actual items via strongly consistent Scan (aws dynamodb scan --table-name DhoopSpots --region ap-south-1):
+{
+  "Count": 2,
+  "ScannedCount": 2,
+  "Items": [
+    {
+      "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+      "name": "East balcony",
+      "cityLabel": "Jaipur",
+      "facingAzimuthDeg": 90,
+      "obstructionDistanceM": 18,
+      "obstructionHeightM": 12,
+      "timezone": "Asia/Kolkata",
+      "attributeTypes": [
+        "N",
+        "S"
+      ],
+      "attributeNames": [
+        "cityLabel",
+        "createdAt",
+        "facingAzimuthDeg",
+        "latitude",
+        "longitude",
+        "name",
+        "obstructionDistanceM",
+        "obstructionHeightM",
+        "spotId",
+        "timezone",
+        "updatedAt"
+      ]
+    },
+    {
+      "spotId": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+      "name": "West balcony",
+      "cityLabel": "Jaipur",
+      "facingAzimuthDeg": 270,
+      "obstructionDistanceM": 18,
+      "obstructionHeightM": 12,
+      "timezone": "Asia/Kolkata",
+      "attributeTypes": [
+        "N",
+        "S"
+      ],
+      "attributeNames": [
+        "cityLabel",
+        "createdAt",
+        "facingAzimuthDeg",
+        "latitude",
+        "longitude",
+        "name",
+        "obstructionDistanceM",
+        "obstructionHeightM",
+        "spotId",
+        "timezone",
+        "updatedAt"
+      ]
+    }
+  ]
+}
+(Describe-table ItemCount can lag; the Scan above is the actual current count. Only the two seeded demo spots exist.)
+
+7. CLOUDWATCH LOGS (aws logs describe-log-groups / filter-log-events --log-group-name /aws/lambda/dhoop-api)
+---------------------------------------------------------------------------------------------------------------
+[
+    {
+        "logGroupName": "/aws/lambda/dhoop-api",
+        "retentionInDays": 14
+    }
+]
+Recent structured request log lines (method/path/status/duration only — no bodies, names, or headers):
+{"level":"info","time":"2026-12-19T18:55:44.090Z","event":"request","method":"DELETE","path":"/api/spots/dac723e9-435f-427a-b5bf-b2bd65317c3b","status":200,"durationMs":7}
+{"level":"info","time":"2026-12-19T18:55:44.166Z","event":"request","method":"GET","path":"/api/spots/dac723e9-435f-427a-b5bf-b2bd65317c3b","status":404,"durationMs":3.1}
+{"level":"info","time":"2026-12-19T18:55:44.238Z","event":"request","method":"DELETE","path":"/api/spots/dac723e9-435f-427a-b5bf-b2bd65317c3b","status":404,"durationMs":3}
+{"level":"info","time":"2026-12-19T18:55:44.319Z","event":"request","method":"GET","path":"/api/spots","status":200,"durationMs":6.1}
+{"level":"info","time":"2026-12-19T18:55:44.392Z","event":"request","method":"DELETE","path":"/api/spots/dac723e9-435f-427a-b5bf-b2bd65317c3b","status":404,"durationMs":3.1}
+{"level":"info","time":"2026-12-19T18:55:44.737Z","event":"request","method":"GET","path":"/api/spots","status":200,"durationMs":5}
+
+8. LIVE HTTPS CHECKS (curl, signed-out, no credentials)
+-------------------------------------------------------
+GET / -> HTTP 200
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 690185
+referrer-policy: no-referrer
+x-frame-options: DENY
+cache-control: no-cache
+x-content-type-options: nosniff
+<title> in served root HTML: <title>Dhoop — When winter sun finds your spot
+Served root HTML SHA-256:     22754c2d632ebf858ff0402a336d3569d2b695a40a0c19cf986286e0b0311a2b   (690185 bytes)
+Built dist/index.html SHA-256: 22754c2d632ebf858ff0402a336d3569d2b695a40a0c19cf986286e0b0311a2b   (690185 bytes)
+Match (live HTML equals built SPA): YES
+
+GET /api/health:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 18:56:41 GMT
+Content-Type: application/json
+Content-Length: 51
+Connection: keep-alive
+x-amzn-RequestId: 6ac439e3-50f2-4d75-b1ef-4eb5fdc814a7
+cache-control: no-store
+x-content-type-options: nosniff
+X-Amzn-Trace-Id: Root=1-6b26d369-110d5c5309be94710025b23b;Parent=38f7b90bffeef051;Sampled=0;Lineage=1:363071bb:0
+
+{"status":"ok","service":"dhoop","version":"1.0.0"}
+
+9. FINAL UNIT / API / CLIENT TESTS (pnpm vitest run; full log: docs/test-results.log)
+------------------------------------------------------------------------------------
+ Test Files 3 passed (3) Tests 171 passed (171) 
+Commands: pnpm exec tsc --noEmit -> exit 0; pnpm vitest run -> exit 0; sam validate --lint --region ap-south-1 --template-file infra/template.yaml -> valid SAM Template.
+Coverage: src/server/solar.test.ts = NOAA position, obstruction monotonicity, intervals/refinement, DST/zones, polar/high-latitude, edge advice; src/server/app.test.ts = routes/validation/CRUD/cap/concurrency/repositories/Dynamo commands; src/client/lib/format.test.ts = durations, geometry labels, DST local-day bounds.
+Build: single-file SPA (self-hosted fonts, inline favicon) + esbuild Lambda bundle (2.4 MiB) containing the SPA and all runtime dependencies.
+
+10. FINAL LIVE SMOKE TEST (node scripts/smoke.mjs; full 303-check log: docs/smoke-live.log)
+---------------------------------------------------------------------------------------
+Cleanup · cleanup: temp spot dac723e9-435f-427a-b5bf-b2bd65317c3b was already deleted Smoke tests passed (303 checks) 
+Exit code: 0. The smoke test created one temporary spot, verified its huge-wall calculation, deleted it, confirmed 404/absence, and asserted both seeded demo spots remain.
+
+11. FINAL LIVE BROWSER QA (BASE_URL=… node scripts/qa.mjs; full evidence: docs/screenshots/qa/qa-evidence.md and .json)
+------------------------------------------------------------------------------------------------------------------------
+See the header and Value summary of docs/screenshots/qa/qa-evidence.md for the final run's start/finish timestamps, 187/187 checks, 0 failed, 0 advisories, 9/9 phases completed, 0 console errors, 0 uncaught page errors, 0 failed requests, 0 HTTP >= 400 responses, and cleanup confirming the live table contains only East balcony and West balcony (height 12 m).
+Screenshots (regenerated by that run): docs/screenshots/desktop-home.png (1440×900), mobile-home.png (390×844), sky-chart.png, compare.png, plus qa/mobile-360.png.
+Tested flows: first load + seeded spots; 2026-12-20 winter windows; 2027-06-21 summer recalculation; compare defaults/figures/bars/swap; add/preview/save "North test" (zero sun) + confirm-dialog delete; edit East 12→40 m (preview 65.8°, save 0 min, reload persistence, restore 12 m); keyboard/focus trap/Escape/focus return; labels; contrast; reduced motion; responsive overflow/clipped labels; runtime errors.
+
+12. PUBLIC SOURCE REPOSITORY
+-----------------------------
+https://github.com/devbulchandani/dhoop (public; final push verified separately after commit; see git log).

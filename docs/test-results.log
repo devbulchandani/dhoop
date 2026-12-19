@@ -1,0 +1,12 @@
+
+ RUN  v2.1.9 /path/to/dhoop
+
+ ✓ src/client/lib/format.test.ts (5 tests) 27ms
+ ✓ src/server/solar.test.ts (103 tests) 512ms
+ ✓ src/server/app.test.ts (63 tests) 240ms
+
+ Test Files  3 passed (3)
+      Tests  171 passed (171)
+   Start at  00:25:56
+   Duration  2.32s (transform 664ms, setup 0ms, collect 1.92s, tests 779ms, environment 0ms, prepare 367ms)
+

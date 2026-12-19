@@ -1,0 +1,327 @@
+Smoke testing Dhoop at https://iwnn62f6llwzqfbogfx4kpohqu0hzdyx.lambda-url.ap-south-1.on.aws
+
+Health
+  ✓ GET /api/health -> 200
+  ✓ GET /api/health responds with application/json
+  ✓ health body is exactly {status:"ok",service:"dhoop",version:"1.0.0"}
+  ✓ GET /api/health sets Cache-Control: no-store
+
+SPA HTML
+  ✓ GET / -> 200
+  ✓ GET / content-type is text/html
+  ✓ SPA HTML <title> contains Dhoop
+  ✓ SPA HTML contains <div id="root">
+  ✓ SPA HTML sets Cache-Control: no-cache
+  ✓ SPA HTML sets X-Content-Type-Options: nosniff
+  ✓ SPA HTML sets X-Frame-Options: DENY
+  ✓ SPA HTML sets Referrer-Policy: no-referrer
+  ✓ GET /spots/demo (SPA fallback) -> 200
+  ✓ unknown non-API path is served as text/html
+  ✓ unknown non-API path returns the SPA shell
+
+Saved spots
+  ✓ GET /api/spots -> 200
+  ✓ GET /api/spots responds with application/json
+  ✓ GET /api/spots sets Cache-Control: no-store
+  ✓ GET /api/spots returns {spots: [...]}
+  ✓ GET /api/spots body has only the spots key
+  ✓ spots list has at most 50 entries
+  ✓ spots are sorted by createdAt ascending
+  ✓ seeded "East balcony" exists (run scripts/seed.mjs first)
+  ✓ seeded "West balcony" exists (run scripts/seed.mjs first)
+  ✓ East balcony is the seeded Jaipur 90° spot
+  ✓ West balcony is the seeded Jaipur 270° spot
+  ✓ East balcony is an object
+  ✓ East balcony has a non-empty string spotId
+  ✓ East balcony name is a non-empty string of at most 50 characters
+  ✓ East balcony cityLabel (when present) is a string of at most 40 characters
+  ✓ East balcony latitude is in [-90, 90]
+  ✓ East balcony longitude is in [-180, 180]
+  ✓ East balcony timezone is a non-empty string of at most 100 characters
+  ✓ East balcony facingAzimuthDeg is normalized to [0, 360)
+  ✓ East balcony obstructionDistanceM is in [1, 200]
+  ✓ East balcony obstructionHeightM is in [0, 200]
+  ✓ East balcony createdAt/updatedAt are ISO timestamps
+  ✓ East balcony has no keys outside the Spot contract
+  ✓ West balcony is an object
+  ✓ West balcony has a non-empty string spotId
+  ✓ West balcony name is a non-empty string of at most 50 characters
+  ✓ West balcony cityLabel (when present) is a string of at most 40 characters
+  ✓ West balcony latitude is in [-90, 90]
+  ✓ West balcony longitude is in [-180, 180]
+  ✓ West balcony timezone is a non-empty string of at most 100 characters
+  ✓ West balcony facingAzimuthDeg is normalized to [0, 360)
+  ✓ West balcony obstructionDistanceM is in [1, 200]
+  ✓ West balcony obstructionHeightM is in [0, 200]
+  ✓ West balcony createdAt/updatedAt are ISO timestamps
+  ✓ West balcony has no keys outside the Spot contract
+
+Solar for the demo date (2026-12-20)
+  ✓ GET East balcony sun for 2026-12-20 -> 200
+  ✓ GET East balcony sun responds with application/json
+  ✓ GET East balcony sun sets Cache-Control: no-store
+  ✓ GET sun returns the SunCalculation directly (not wrapped in {calculation})
+  ✓ East balcony calculation is a JSON object
+  ✓ East balcony calculation has all SunCalculation keys
+  ✓ East balcony calculation date is 2026-12-20
+  ✓ East balcony calculation timezone is Asia/Kolkata
+  ✓ East balcony calculation computedAt is an ISO timestamp
+  ✓ East balcony calculation daylightMinutes is a non-negative number
+  ✓ East balcony calculation obstructionElevationDeg is a finite number
+  ✓ East balcony calculation intervals is an array
+  ✓ East balcony calculation totalSunMinutes is a non-negative number
+  ✓ East balcony calculation advice is a non-empty string
+  ✓ East balcony calculation skyPath is an array
+  ✓ East balcony calculation skyPath points are well-formed
+  ✓ East balcony calculation interval 1 has valid start < end and a positive durationMinutes
+  ✓ East balcony calculation totalSunMinutes matches the sum of interval durations
+  ✓ East balcony calculation longestWindow is the longest interval
+  ✓ East balcony calculation includes a current snapshot because 2026-12-20 is today in Asia/Kolkata
+  ✓ East balcony calculation current has all SunCurrent keys
+  ✓ East balcony calculation current.at is an ISO instant
+  ✓ East balcony calculation current.state is sun, shade or down
+  ✓ East balcony calculation current altitudeDeg/azimuthDeg are finite numbers
+  ✓ East balcony calculation current.nextTransitionAt is null or an ISO instant
+  ✓ East balcony calculation current.nextTransitionTo is null, sun, shade or down
+  ✓ East balcony calculation current.message is a non-empty string
+  ✓ East balcony has at least one sun interval
+  ✓ East balcony totalSunMinutes > 0
+  ✓ East balcony sunrise and sunset are non-null ISO instants
+  ✓ East balcony solarNoon is a non-null ISO instant
+  ✓ East balcony skyPath is non-empty
+  ✓ East balcony intervals all end by solar noon (within 2 s refinement tolerance)
+  ✓ GET West balcony sun for 2026-12-20 -> 200
+  ✓ GET West balcony sun responds with application/json
+  ✓ West balcony GET sun returns the SunCalculation directly
+  ✓ West balcony calculation is a JSON object
+  ✓ West balcony calculation has all SunCalculation keys
+  ✓ West balcony calculation date is 2026-12-20
+  ✓ West balcony calculation timezone is Asia/Kolkata
+  ✓ West balcony calculation computedAt is an ISO timestamp
+  ✓ West balcony calculation daylightMinutes is a non-negative number
+  ✓ West balcony calculation obstructionElevationDeg is a finite number
+  ✓ West balcony calculation intervals is an array
+  ✓ West balcony calculation totalSunMinutes is a non-negative number
+  ✓ West balcony calculation advice is a non-empty string
+  ✓ West balcony calculation skyPath is an array
+  ✓ West balcony calculation skyPath points are well-formed
+  ✓ West balcony calculation interval 1 has valid start < end and a positive durationMinutes
+  ✓ West balcony calculation totalSunMinutes matches the sum of interval durations
+  ✓ West balcony calculation longestWindow is the longest interval
+  ✓ West balcony calculation includes a current snapshot because 2026-12-20 is today in Asia/Kolkata
+  ✓ West balcony calculation current has all SunCurrent keys
+  ✓ West balcony calculation current.at is an ISO instant
+  ✓ West balcony calculation current.state is sun, shade or down
+  ✓ West balcony calculation current altitudeDeg/azimuthDeg are finite numbers
+  ✓ West balcony calculation current.nextTransitionAt is null or an ISO instant
+  ✓ West balcony calculation current.nextTransitionTo is null, sun, shade or down
+  ✓ West balcony calculation current.message is a non-empty string
+  ✓ West balcony has at least one sun interval
+  ✓ West balcony totalSunMinutes > 0
+  ✓ West balcony solarNoon is a non-null ISO instant
+  ✓ West balcony intervals all start at or after solar noon
+
+Preview
+  ✓ POST /api/sun/preview (with cityLabel and date) -> 200
+  ✓ POST /api/sun/preview responds with application/json
+  ✓ POST /api/sun/preview sets Cache-Control: no-store
+  ✓ preview returns {calculation}
+  ✓ preview body has only the calculation key
+  ✓ preview calculation date is 2026-12-20
+  ✓ preview of the East balcony inputs matches the saved East spot calculation
+  ✓ POST /api/sun/preview (without date or cityLabel) -> 200
+  ✓ preview without date returns {calculation}
+  ✓ preview without date defaults to today in the supplied timezone
+  ✓ preview for today includes a non-null current snapshot
+  ✓ POST /api/sun/preview with string facing -> 400
+  ✓ POST /api/sun/preview with string facing responds with application/json
+  ✓ POST /api/sun/preview with string facing error body has an error object
+  ✓ POST /api/sun/preview with string facing error.code is VALIDATION_ERROR
+  ✓ POST /api/sun/preview with string facing error.message is a non-empty string
+  ✓ POST /api/sun/preview with string facing error object only contains code/message/fields
+  ✓ POST /api/sun/preview with string facing reports fields.facingAzimuthDeg
+  ✓ POST /api/sun/preview with unknown key name -> 400
+  ✓ POST /api/sun/preview with unknown key name responds with application/json
+  ✓ POST /api/sun/preview with unknown key name error body has an error object
+  ✓ POST /api/sun/preview with unknown key name error.code is VALIDATION_ERROR
+  ✓ POST /api/sun/preview with unknown key name error.message is a non-empty string
+  ✓ POST /api/sun/preview with unknown key name error object only contains code/message/fields
+  ✓ POST /api/sun/preview with unknown key name reports fields.name
+  ✓ POST /api/sun/preview with impossible date -> 400
+  ✓ POST /api/sun/preview with impossible date responds with application/json
+  ✓ POST /api/sun/preview with impossible date error body has an error object
+  ✓ POST /api/sun/preview with impossible date error.code is VALIDATION_ERROR
+  ✓ POST /api/sun/preview with impossible date error.message is a non-empty string
+  ✓ POST /api/sun/preview with impossible date error object only contains code/message/fields
+  ✓ POST /api/sun/preview with impossible date reports fields.date
+  ✓ GET /api/spots after previews -> 200
+  ✓ preview requests do not save spots
+
+Temporary spot: huge opposite wall
+  ✓ POST /api/spots (temp huge wall) -> 201
+  ✓ POST /api/spots responds with application/json
+  ✓ POST /api/spots sets Cache-Control: no-store
+  ✓ POST /api/spots returns 201 {spot} with a spotId
+  ✓ Temp huge-wall spot is an object
+  ✓ Temp huge-wall spot has a non-empty string spotId
+  ✓ Temp huge-wall spot name is a non-empty string of at most 50 characters
+  ✓ Temp huge-wall spot cityLabel (when present) is a string of at most 40 characters
+  ✓ Temp huge-wall spot latitude is in [-90, 90]
+  ✓ Temp huge-wall spot longitude is in [-180, 180]
+  ✓ Temp huge-wall spot timezone is a non-empty string of at most 100 characters
+  ✓ Temp huge-wall spot facingAzimuthDeg is normalized to [0, 360)
+  ✓ Temp huge-wall spot obstructionDistanceM is in [1, 200]
+  ✓ Temp huge-wall spot obstructionHeightM is in [0, 200]
+  ✓ Temp huge-wall spot createdAt/updatedAt are ISO timestamps
+  ✓ Temp huge-wall spot has no keys outside the Spot contract
+  ✓ created spot echoes the requested name
+  ✓ created spot keeps facingAzimuthDeg 180
+  ✓ created spot keeps distance 10 and height 200
+  ✓ created spot has createdAt === updatedAt
+  ✓ GET temp spot by id -> 200
+  ✓ GET /api/spots/:spotId returns {spot} for the temp spot
+  ✓ GET temp huge-wall spot sun -> 200
+  ✓ GET temp huge-wall spot sun responds with application/json
+  ✓ Huge-wall calculation is a JSON object
+  ✓ Huge-wall calculation has all SunCalculation keys
+  ✓ Huge-wall calculation date is 2026-12-20
+  ✓ Huge-wall calculation timezone is Asia/Kolkata
+  ✓ Huge-wall calculation computedAt is an ISO timestamp
+  ✓ Huge-wall calculation daylightMinutes is a non-negative number
+  ✓ Huge-wall calculation obstructionElevationDeg is a finite number
+  ✓ Huge-wall calculation intervals is an array
+  ✓ Huge-wall calculation totalSunMinutes is a non-negative number
+  ✓ Huge-wall calculation advice is a non-empty string
+  ✓ Huge-wall calculation skyPath is an array
+  ✓ Huge-wall calculation skyPath points are well-formed
+  ✓ Huge-wall calculation totalSunMinutes matches the sum of interval durations
+  ✓ Huge-wall calculation longestWindow is null when there are no intervals
+  ✓ Huge-wall calculation includes a current snapshot because 2026-12-20 is today in Asia/Kolkata
+  ✓ Huge-wall calculation current has all SunCurrent keys
+  ✓ Huge-wall calculation current.at is an ISO instant
+  ✓ Huge-wall calculation current.state is sun, shade or down
+  ✓ Huge-wall calculation current altitudeDeg/azimuthDeg are finite numbers
+  ✓ Huge-wall calculation current.nextTransitionAt is null or an ISO instant
+  ✓ Huge-wall calculation current.nextTransitionTo is null, sun, shade or down
+  ✓ Huge-wall calculation current.message is a non-empty string
+  ✓ huge wall: intervals is empty
+  ✓ huge wall: totalSunMinutes is 0
+  ✓ huge wall: longestWindow is null
+  ✓ huge wall: advice starts with "No direct sun reaches this spot on"
+
+Validation errors
+  ✓ POST spot with facingAzimuthDeg "east" -> 400
+  ✓ POST spot with facingAzimuthDeg "east" responds with application/json
+  ✓ POST spot with facingAzimuthDeg "east" error body has an error object
+  ✓ POST spot with facingAzimuthDeg "east" error.code is VALIDATION_ERROR
+  ✓ POST spot with facingAzimuthDeg "east" error.message is a non-empty string
+  ✓ POST spot with facingAzimuthDeg "east" error object only contains code/message/fields
+  ✓ POST spot with facingAzimuthDeg "east" reports fields.facingAzimuthDeg
+  ✓ validation error response sets Cache-Control: no-store
+  ✓ POST spot with obstructionDistanceM 0 -> 400
+  ✓ POST spot with obstructionDistanceM 0 responds with application/json
+  ✓ POST spot with obstructionDistanceM 0 error body has an error object
+  ✓ POST spot with obstructionDistanceM 0 error.code is VALIDATION_ERROR
+  ✓ POST spot with obstructionDistanceM 0 error.message is a non-empty string
+  ✓ POST spot with obstructionDistanceM 0 error object only contains code/message/fields
+  ✓ POST spot with obstructionDistanceM 0 reports fields.obstructionDistanceM
+  ✓ POST spot with invalid timezone -> 400
+  ✓ POST spot with invalid timezone responds with application/json
+  ✓ POST spot with invalid timezone error body has an error object
+  ✓ POST spot with invalid timezone error.code is VALIDATION_ERROR
+  ✓ POST spot with invalid timezone error.message is a non-empty string
+  ✓ POST spot with invalid timezone error object only contains code/message/fields
+  ✓ POST spot with invalid timezone reports fields.timezone
+  ✓ POST spot with unknown key spotId -> 400
+  ✓ POST spot with unknown key spotId responds with application/json
+  ✓ POST spot with unknown key spotId error body has an error object
+  ✓ POST spot with unknown key spotId error.code is VALIDATION_ERROR
+  ✓ POST spot with unknown key spotId error.message is a non-empty string
+  ✓ POST spot with unknown key spotId error object only contains code/message/fields
+  ✓ POST spot with unknown key spotId reports fields.spotId
+  ✓ POST spot with no body -> 400
+  ✓ POST spot with no body responds with application/json
+  ✓ POST spot with no body error body has an error object
+  ✓ POST spot with no body error.code is VALIDATION_ERROR
+  ✓ POST spot with no body error.message is a non-empty string
+  ✓ POST spot with no body error object only contains code/message/fields
+  ✓ POST spot with malformed JSON body -> 400
+  ✓ POST spot with malformed JSON body responds with application/json
+  ✓ POST spot with malformed JSON body error body has an error object
+  ✓ POST spot with malformed JSON body error.code is VALIDATION_ERROR
+  ✓ POST spot with malformed JSON body error.message is a non-empty string
+  ✓ POST spot with malformed JSON body error object only contains code/message/fields
+  ✓ GET sun?date=2026-02-30 (impossible date) -> 400
+  ✓ GET sun?date=2026-02-30 (impossible date) responds with application/json
+  ✓ GET sun?date=2026-02-30 (impossible date) error body has an error object
+  ✓ GET sun?date=2026-02-30 (impossible date) error.code is VALIDATION_ERROR
+  ✓ GET sun?date=2026-02-30 (impossible date) error.message is a non-empty string
+  ✓ GET sun?date=2026-02-30 (impossible date) error object only contains code/message/fields
+  ✓ GET sun?date=2026-02-30 (impossible date) reports fields.date
+  ✓ GET sun?date=2024-12-31 (before supported range) -> 400
+  ✓ GET sun?date=2024-12-31 (before supported range) responds with application/json
+  ✓ GET sun?date=2024-12-31 (before supported range) error body has an error object
+  ✓ GET sun?date=2024-12-31 (before supported range) error.code is VALIDATION_ERROR
+  ✓ GET sun?date=2024-12-31 (before supported range) error.message is a non-empty string
+  ✓ GET sun?date=2024-12-31 (before supported range) error object only contains code/message/fields
+  ✓ GET sun?date=2024-12-31 (before supported range) reports fields.date
+  ✓ GET sun with repeated date parameters -> 400
+  ✓ GET sun with repeated date parameters responds with application/json
+  ✓ GET sun with repeated date parameters error body has an error object
+  ✓ GET sun with repeated date parameters error.code is VALIDATION_ERROR
+  ✓ GET sun with repeated date parameters error.message is a non-empty string
+  ✓ GET sun with repeated date parameters error object only contains code/message/fields
+  ✓ GET sun with repeated date parameters reports fields.date
+  ✓ GET /api/spots after invalid POSTs -> 200
+  ✓ invalid POSTs did not save any spot
+
+Not found
+  ✓ GET /api/nope (unknown API route) -> 404
+  ✓ GET /api/nope (unknown API route) responds with application/json
+  ✓ GET /api/nope (unknown API route) error body has an error object
+  ✓ GET /api/nope (unknown API route) error.code is NOT_FOUND
+  ✓ GET /api/nope (unknown API route) error.message is a non-empty string
+  ✓ GET /api/nope (unknown API route) error object only contains code/message/fields
+  ✓ POST /api/nope (unknown API route) -> 404
+  ✓ POST /api/nope (unknown API route) responds with application/json
+  ✓ POST /api/nope (unknown API route) error body has an error object
+  ✓ POST /api/nope (unknown API route) error.code is NOT_FOUND
+  ✓ POST /api/nope (unknown API route) error.message is a non-empty string
+  ✓ POST /api/nope (unknown API route) error object only contains code/message/fields
+  ✓ GET /api/spots/<missing id> -> 404
+  ✓ GET /api/spots/<missing id> responds with application/json
+  ✓ GET /api/spots/<missing id> error body has an error object
+  ✓ GET /api/spots/<missing id> error.code is NOT_FOUND
+  ✓ GET /api/spots/<missing id> error.message is a non-empty string
+  ✓ GET /api/spots/<missing id> error object only contains code/message/fields
+  ✓ DELETE /api/spots/<missing id> is consistently 404 -> 404
+  ✓ DELETE /api/spots/<missing id> is consistently 404 responds with application/json
+  ✓ DELETE /api/spots/<missing id> is consistently 404 error body has an error object
+  ✓ DELETE /api/spots/<missing id> is consistently 404 error.code is NOT_FOUND
+  ✓ DELETE /api/spots/<missing id> is consistently 404 error.message is a non-empty string
+  ✓ DELETE /api/spots/<missing id> is consistently 404 error object only contains code/message/fields
+
+Delete the temporary spot
+  ✓ DELETE temp spot -> 200
+  ✓ DELETE temp spot responds with application/json
+  ✓ DELETE returns exactly {deleted:true,spotId}
+  ✓ GET deleted temp spot -> 404 NOT_FOUND -> 404
+  ✓ GET deleted temp spot -> 404 NOT_FOUND responds with application/json
+  ✓ GET deleted temp spot -> 404 NOT_FOUND error body has an error object
+  ✓ GET deleted temp spot -> 404 NOT_FOUND error.code is NOT_FOUND
+  ✓ GET deleted temp spot -> 404 NOT_FOUND error.message is a non-empty string
+  ✓ GET deleted temp spot -> 404 NOT_FOUND error object only contains code/message/fields
+  ✓ DELETE already-deleted temp spot -> 404 NOT_FOUND -> 404
+  ✓ DELETE already-deleted temp spot -> 404 NOT_FOUND responds with application/json
+  ✓ DELETE already-deleted temp spot -> 404 NOT_FOUND error body has an error object
+  ✓ DELETE already-deleted temp spot -> 404 NOT_FOUND error.code is NOT_FOUND
+  ✓ DELETE already-deleted temp spot -> 404 NOT_FOUND error.message is a non-empty string
+  ✓ DELETE already-deleted temp spot -> 404 NOT_FOUND error object only contains code/message/fields
+  ✓ GET /api/spots after deleting temp spot -> 200
+  ✓ deleted temp spot no longer appears in GET /api/spots
+  ✓ seeded demo spots remain after the smoke run
+
+Cleanup
+  · cleanup: temp spot dac723e9-435f-427a-b5bf-b2bd65317c3b was already deleted
+
+Smoke tests passed (303 checks)

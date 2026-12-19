@@ -1,0 +1,3985 @@
+{
+  "meta": {
+    "tool": "scripts/qa.mjs",
+    "baseUrl": "https://iwnn62f6llwzqfbogfx4kpohqu0hzdyx.lambda-url.ap-south-1.on.aws",
+    "startedAt": "2026-12-19T18:53:09.523Z",
+    "finishedAt": "2026-12-19T18:55:05.263Z",
+    "node": "v26.7.0",
+    "playwrightCore": "1.66.1",
+    "browser": "Chrome 159.0.8154.108 (headless: true)",
+    "viewports": {
+      "desktop": "1440x900",
+      "mobile": "390x844",
+      "smallMobile": "360x800"
+    },
+    "targetDate": "2026-12-20",
+    "summerDate": "2027-06-21",
+    "northTestName": "North test",
+    "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "initialDocumentStatus": 200,
+    "todayISTAtInitialLoad": "2026-12-20"
+  },
+  "result": "pass",
+  "phases": [
+    {
+      "name": "desktop-initial",
+      "status": "completed",
+      "durationMs": 3052
+    },
+    {
+      "name": "desktop-winter-compare",
+      "status": "completed",
+      "durationMs": 35864
+    },
+    {
+      "name": "date-recalculation",
+      "status": "completed",
+      "durationMs": 29679
+    },
+    {
+      "name": "mobile-390",
+      "status": "completed",
+      "durationMs": 7228
+    },
+    {
+      "name": "mobile-360",
+      "status": "completed",
+      "durationMs": 3328
+    },
+    {
+      "name": "add-north-test",
+      "status": "completed",
+      "durationMs": 4225
+    },
+    {
+      "name": "delete-north-test",
+      "status": "completed",
+      "durationMs": 6252
+    },
+    {
+      "name": "edit-east-balcony",
+      "status": "completed",
+      "durationMs": 15963
+    },
+    {
+      "name": "a11y-keyboard",
+      "status": "completed",
+      "durationMs": 6667
+    }
+  ],
+  "checks": [
+    {
+      "name": "load: document responds 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "load: app-shell visible",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "load: header visible with wordmark",
+      "ok": true,
+      "detail": "dhoop. When winter sun finds your spot Date to calculate Today Clear-sky estimate Supported dates are 1 Januar…"
+    },
+    {
+      "name": "copy: tagline 'When winter sun finds your spot' present",
+      "ok": true,
+      "detail": "Skip to content dhoop. When winter sun finds your spot Date to calculate Today Clear-sky estimate Supported dates are 1 January 2025 to 31 December 2028. Your s"
+    },
+    {
+      "name": "copy: badge 'Clear-sky estimate' present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed: 'East balcony' card visible",
+      "ok": true,
+      "detail": "East balcony Jaipur East · 90° Wall 34° 1 h 45 min direct sun"
+    },
+    {
+      "name": "seed: 'West balcony' card visible",
+      "ok": true,
+      "detail": "West balcony Jaipur West · 270° Wall 34° 1 h 45 min direct sun"
+    },
+    {
+      "name": "seed: 'East balcony' selected by default",
+      "ok": true,
+      "detail": "data-selected=true"
+    },
+    {
+      "name": "seed: 'West balcony' not selected by default",
+      "ok": true,
+      "detail": "data-selected=false"
+    },
+    {
+      "name": "seed: exactly one spot card is marked selected",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "first load: status band, heading, advice, total-sun visible",
+      "ok": true,
+      "detail": {
+        "status-band": true,
+        "status-heading": true,
+        "advice-text": true,
+        "total-sun": true,
+        "longest-window": true,
+        "sun-windows": true,
+        "sky-chart": true,
+        "day-timeline": true
+      }
+    },
+    {
+      "name": "first load: sky chart and timeline visible",
+      "ok": true,
+      "detail": {
+        "skyChart": true,
+        "timeline": true
+      }
+    },
+    {
+      "name": "first load: sun-windows and longest-window visible",
+      "ok": true,
+      "detail": {
+        "sunWindows": true,
+        "longestWindow": true
+      }
+    },
+    {
+      "name": "first load: loading indicator hidden once data has arrived",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "first load: date input holds a YYYY-MM-DD value",
+      "ok": true,
+      "detail": "2026-12-20"
+    },
+    {
+      "name": "copy: today's status heading is one of the frozen strings",
+      "ok": true,
+      "detail": "Sun is down"
+    },
+    {
+      "name": "today: current-marker visible on first load when viewing today",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 1440: no horizontal overflow (scrollWidth <= innerWidth + 1)",
+      "ok": true,
+      "detail": "scrollWidth=1440 innerWidth=1440 bodyScrollWidth=1440"
+    },
+    {
+      "name": "desktop 1440: status heading fully above the fold at 1440×900",
+      "ok": true,
+      "detail": {
+        "top": 128,
+        "bottom": 170,
+        "left": 437,
+        "right": 1231,
+        "width": 794,
+        "height": 42,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      }
+    },
+    {
+      "name": "desktop 1440: status band ≥90% visible above the fold",
+      "ok": true,
+      "detail": {
+        "top": 79,
+        "bottom": 254,
+        "left": 412,
+        "right": 1356,
+        "width": 944,
+        "height": 175,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      }
+    },
+    {
+      "name": "desktop 1440: sky chart is above the fold (≥85% visible in first 900px)",
+      "ok": true,
+      "detail": {
+        "top": 358,
+        "bottom": 625,
+        "left": 433,
+        "right": 919,
+        "width": 486,
+        "height": 267,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      }
+    },
+    {
+      "name": "desktop 1440: timeline starts above the fold",
+      "ok": true,
+      "detail": {
+        "top": 391,
+        "bottom": 475,
+        "left": 977,
+        "right": 1335,
+        "width": 358,
+        "height": 84,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      }
+    },
+    {
+      "name": "desktop 1440: no clipped text labels",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "date: input accepts 2026-12-20",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "date: 2026-12-20 is already the default today date (no recalculation request needed)",
+      "ok": true,
+      "detail": "date input already showed 2026-12-20 — today in Asia/Kolkata at run time"
+    },
+    {
+      "name": "winter: East balcony is selected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "api: GET /api/spots returns {spots: [...]}",
+      "ok": true,
+      "detail": "HTTP 200, count=2"
+    },
+    {
+      "name": "seed: API lists both seeded demo spots",
+      "ok": true,
+      "detail": {
+        "names": [
+          "East balcony",
+          "West balcony"
+        ]
+      }
+    },
+    {
+      "name": "winter East: total-sun minutes parsed from UI equal API totalSunMinutes as displayed (formatDuration rounding)",
+      "ok": true,
+      "detail": "UI \"1 h 45 min of direct sun\" → 105 min; API 104.5 min (displayed as 105)"
+    },
+    {
+      "name": "winter East: longest-window minutes equal API longestWindow.durationMinutes as displayed",
+      "ok": true,
+      "detail": "UI \"Longest window 10:39 AM – 12:24 PM · 1 h 45 min\" → 105 min; API 104.5 (displayed as 105)"
+    },
+    {
+      "name": "winter East: sun-windows list has ≥1 visible row",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "10:39 AM – 12:24 PM · 1 h 45 min"
+        ]
+      }
+    },
+    {
+      "name": "winter East: API reports ≥1 interval and a positive total",
+      "ok": true,
+      "detail": "intervals=1, total=104.5"
+    },
+    {
+      "name": "winter East: UI window row count equals API interval count",
+      "ok": true,
+      "detail": "rows=1; intervals=1"
+    },
+    {
+      "name": "winter East: every API window ends by solar noon",
+      "ok": true,
+      "detail": {
+        "solarNoonLocal": "12:24 PM",
+        "intervals": [
+          "10:39 AM–12:24 PM"
+        ]
+      }
+    },
+    {
+      "name": "winter East: UI window text displays server-rendered local times for the first interval",
+      "ok": true,
+      "detail": {
+        "expectedAnyOf": [
+          "10:39 AM",
+          "12:24 PM"
+        ],
+        "uiWindowsText": "10:39 AM – 12:24 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "winter East: UI window text contains a morning (AM) time",
+      "ok": true,
+      "detail": "10:39 AM – 12:24 PM · 1 h 45 min"
+    },
+    {
+      "name": "winter East: status heading and advice are non-empty",
+      "ok": true,
+      "detail": {
+        "status": "Sun is down",
+        "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM."
+      }
+    },
+    {
+      "name": "winter West: API reports ≥1 interval and positive total",
+      "ok": true,
+      "detail": "intervals=1, total=104.49"
+    },
+    {
+      "name": "winter West: every API window starts at/after solar noon",
+      "ok": true,
+      "detail": {
+        "solarNoonLocal": "12:24 PM",
+        "intervals": [
+          "12:24 PM–2:08 PM"
+        ]
+      }
+    },
+    {
+      "name": "screenshot prep: no dialog is open before desktop-home.png",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "screenshot prep: page is scrolled to the top before desktop-home.png",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "screenshot: docs/screenshots/desktop-home.png is 1440×900",
+      "ok": true,
+      "detail": "1440×900"
+    },
+    {
+      "name": "sky chart: SVG with real geometry (path/polyline length > 0, non-zero bounding boxes)",
+      "ok": true,
+      "detail": [
+        {
+          "width": 486,
+          "height": 267,
+          "shapeCount": 20,
+          "pathsWithLength": 4,
+          "totalPathLength": 287.1,
+          "nonzeroBBoxShapes": 20
+        }
+      ]
+    },
+    {
+      "name": "sky chart: N/E/S/W labels present in chart text",
+      "ok": true,
+      "detail": {
+        "N": true,
+        "E": true,
+        "S": true,
+        "W": true
+      }
+    },
+    {
+      "name": "sky chart: obstruction label text present",
+      "ok": true,
+      "detail": "0° 30° 60° 90° N E S W N In front of this spot Opposite wall · 34° Sky path for East balcony on Sun, 20 Dec 2026Sky path for East balcony on Sun, 20 Dec 2026. The spot faces East 90 degrees. Azimuth runs along the bottom…"
+    },
+    {
+      "name": "sky chart: accessible summary text mentions sunrise",
+      "ok": true,
+      "detail": "Sky path for East balcony on Sun, 20 Dec 2026 Sky path for East balcony on Sun, 20 Dec 2026. The spot faces East 90 degrees. Azimuth runs along the bottom from north on the left, through east, south and west, back to nor…"
+    },
+    {
+      "name": "sky chart: accessible summary text mentions sunset",
+      "ok": true,
+      "detail": "Sky path for East balcony on Sun, 20 Dec 2026 Sky path for East balcony on Sun, 20 Dec 2026. The spot faces East 90 degrees. Azimuth runs along the bottom from north on the left, through east, south and west, back to nor…"
+    },
+    {
+      "name": "sky chart: accessible summary text mentions obstruction",
+      "ok": true,
+      "detail": "Sky path for East balcony on Sun, 20 Dec 2026 Sky path for East balcony on Sun, 20 Dec 2026. The spot faces East 90 degrees. Azimuth runs along the bottom from north on the left, through east, south and west, back to nor…"
+    },
+    {
+      "name": "screenshot: docs/screenshots/sky-chart.png captured at a useful size",
+      "ok": true,
+      "detail": "528×442; element={\"tag\":\"section\",\"testid\":\"sky-chart-card\",\"width\":528,\"height\":441,\"textSnippet\":\"SKY PATH Where the sun travels Facing East · 90° In front of this spot Direct sun Daylight, blocked \"}"
+    },
+    {
+      "name": "compare: spot-a-select defaults to East balcony",
+      "ok": true,
+      "detail": {
+        "text": "East balcony",
+        "value": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+        "tag": "select"
+      }
+    },
+    {
+      "name": "compare: spot-b-select defaults to West balcony",
+      "ok": true,
+      "detail": {
+        "text": "West balcony",
+        "value": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+        "tag": "select"
+      }
+    },
+    {
+      "name": "compare A: status, total, longest, windows and bar are all visible",
+      "ok": true,
+      "detail": {
+        "status": {
+          "exists": true,
+          "visible": true,
+          "text": "Sun is down"
+        },
+        "total": {
+          "exists": true,
+          "visible": true,
+          "text": "1 h 45 min of direct sun"
+        },
+        "longest": {
+          "exists": true,
+          "visible": true,
+          "text": "10:39 AM – 12:24 PM · 1 h 45 min"
+        },
+        "windows": {
+          "exists": true,
+          "visible": true,
+          "text": "10:39 AM – 12:24 PM · 1 h 45 min"
+        },
+        "bar": {
+          "tag": "div",
+          "role": null,
+          "width": 425,
+          "height": 10,
+          "parentWidth": 427,
+          "parentTag": "div",
+          "parentDisplay": "block",
+          "childCount": 0,
+          "mode": "fill-in-parent",
+          "fillWidth": 425,
+          "trackWidth": 427,
+          "fraction": 0.995,
+          "inlineWidth": "100%",
+          "ariaValueNow": null,
+          "ariaValueMax": null,
+          "background": "rgba(0, 0, 0, 0)",
+          "exists": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "compare A: windows text is non-empty",
+      "ok": true,
+      "detail": "10:39 AM – 12:24 PM · 1 h 45 min"
+    },
+    {
+      "name": "compare A: status and longest-window text are non-empty",
+      "ok": true,
+      "detail": {
+        "status": "Sun is down",
+        "longest": "10:39 AM – 12:24 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "compare B: status, total, longest, windows and bar are all visible",
+      "ok": true,
+      "detail": {
+        "status": {
+          "exists": true,
+          "visible": true,
+          "text": "Sun is down"
+        },
+        "total": {
+          "exists": true,
+          "visible": true,
+          "text": "1 h 45 min of direct sun"
+        },
+        "longest": {
+          "exists": true,
+          "visible": true,
+          "text": "12:24 PM – 2:08 PM · 1 h 45 min"
+        },
+        "windows": {
+          "exists": true,
+          "visible": true,
+          "text": "12:24 PM – 2:08 PM · 1 h 45 min"
+        },
+        "bar": {
+          "tag": "div",
+          "role": null,
+          "width": 425,
+          "height": 10,
+          "parentWidth": 427,
+          "parentTag": "div",
+          "parentDisplay": "block",
+          "childCount": 0,
+          "mode": "fill-in-parent",
+          "fillWidth": 425,
+          "trackWidth": 427,
+          "fraction": 0.995,
+          "inlineWidth": "99.99%",
+          "ariaValueNow": null,
+          "ariaValueMax": null,
+          "background": "rgba(0, 0, 0, 0)",
+          "exists": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "compare B: windows text is non-empty",
+      "ok": true,
+      "detail": "12:24 PM – 2:08 PM · 1 h 45 min"
+    },
+    {
+      "name": "compare B: status and longest-window text are non-empty",
+      "ok": true,
+      "detail": {
+        "status": "Sun is down",
+        "longest": "12:24 PM – 2:08 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "compare A: total minutes equal East balcony's winter API total as displayed",
+      "ok": true,
+      "detail": "UI \"1 h 45 min of direct sun\" → 105; API 104.5 (displayed as 105)"
+    },
+    {
+      "name": "compare B: total minutes equal West balcony's winter API total as displayed",
+      "ok": true,
+      "detail": "UI \"1 h 45 min of direct sun\" → 105; API 104.49 (displayed as 105)"
+    },
+    {
+      "name": "compare: bars are normalized so the larger total fills 100% of its track",
+      "ok": true,
+      "detail": {
+        "fractionA": 0.995,
+        "fractionB": 0.995,
+        "totalA": 105,
+        "totalB": 105,
+        "modeA": "fill-in-parent",
+        "modeB": "fill-in-parent"
+      }
+    },
+    {
+      "name": "compare: equal totals render equal bar fractions",
+      "ok": true,
+      "detail": {
+        "fractionA": 0.995,
+        "fractionB": 0.995,
+        "totalA": 105,
+        "totalB": 105
+      }
+    },
+    {
+      "name": "compare (optional): choosing West as A recalculates A's figures to match B",
+      "ok": true,
+      "detail": {
+        "aTotal": "1 h 45 min of direct sun",
+        "bTotal": "1 h 45 min of direct sun",
+        "aWindows": "12:24 PM – 2:08 PM · 1 h 45 min",
+        "bWindows": "12:24 PM – 2:08 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "compare (optional): changing A away from East changed at least one displayed figure",
+      "ok": true,
+      "detail": {
+        "beforeTotal": "1 h 45 min of direct sun",
+        "afterTotal": "1 h 45 min of direct sun",
+        "beforeWindows": "10:39 AM – 12:24 PM · 1 h 45 min",
+        "afterWindows": "12:24 PM – 2:08 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "compare: spot A restored to East balcony after the optional swap",
+      "ok": true,
+      "detail": "East balcony"
+    },
+    {
+      "name": "screenshot: docs/screenshots/compare.png captured at a useful size",
+      "ok": true,
+      "detail": "944×587"
+    },
+    {
+      "name": "select: West balcony card is marked selected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "select: East balcony card is no longer selected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "winter West: UI total minutes equal API totalSunMinutes as displayed",
+      "ok": true,
+      "detail": "UI \"1 h 45 min of direct sun\" → 105 min; API 104.49 min (displayed as 105)"
+    },
+    {
+      "name": "winter West: longest-window minutes equal API longestWindow as displayed",
+      "ok": true,
+      "detail": "UI \"Longest window 12:24 PM – 2:08 PM · 1 h 45 min\" → 105; API 104.49 (displayed as 105)"
+    },
+    {
+      "name": "winter West: sun-windows list has ≥1 visible row",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "12:24 PM – 2:08 PM · 1 h 45 min"
+        ]
+      }
+    },
+    {
+      "name": "winter West: UI window text displays server-rendered local times for the first interval",
+      "ok": true,
+      "detail": {
+        "expectedAnyOf": [
+          "12:24 PM",
+          "2:08 PM"
+        ],
+        "uiWindowsText": "12:24 PM – 2:08 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "winter West: UI windows show afternoon (PM) time",
+      "ok": true,
+      "detail": "12:24 PM – 2:08 PM · 1 h 45 min"
+    },
+    {
+      "name": "winter: East and West window texts differ",
+      "ok": true,
+      "detail": {
+        "east": "10:39 AM – 12:24 PM · 1 h 45 min",
+        "west": "12:24 PM – 2:08 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "select: sky chart DOM updates when switching East → West",
+      "ok": true,
+      "detail": {
+        "east": "[object Object]",
+        "west": "[object Object]"
+      }
+    },
+    {
+      "name": "select: timeline DOM updates when switching East → West",
+      "ok": true,
+      "detail": {
+        "east": "[object Object]",
+        "west": "[object Object]"
+      }
+    },
+    {
+      "name": "select: clicking East again restores its total and windows",
+      "ok": true,
+      "detail": {
+        "before": "1 h 45 min of direct sun",
+        "after": "1 h 45 min of direct sun",
+        "windowsAfter": "10:39 AM – 12:24 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "select: East is selected and West is deselected after returning",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "date: input accepts 2027-06-21",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "date: summer recalculation request returned 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "summer East: UI total minutes equal API total as displayed",
+      "ok": true,
+      "detail": "UI 251; API 251.02 (displayed as 251)"
+    },
+    {
+      "name": "summer East: total minutes differ from winter and are larger",
+      "ok": true,
+      "detail": "1 h 45 min of direct sun (105 min) → 4 h 11 min of direct sun (251 min)"
+    },
+    {
+      "name": "summer East: sky chart DOM updates for the new date",
+      "ok": true,
+      "detail": {
+        "winter": "[object Object]",
+        "summer": "[object Object]"
+      }
+    },
+    {
+      "name": "summer East: timeline DOM updates for the new date",
+      "ok": true,
+      "detail": {
+        "winter": "[object Object]",
+        "summer": "[object Object]"
+      }
+    },
+    {
+      "name": "summer East: sun's noon altitude is higher than on 2026-12-20 (server skyPath)",
+      "ok": true,
+      "detail": {
+        "winterNoonAltitudeDeg": 39.649,
+        "summerNoonAltitudeDeg": 86.51
+      }
+    },
+    {
+      "name": "summer West: UI total minutes equal API total as displayed",
+      "ok": true,
+      "detail": "UI 251; API 251.02 (displayed as 251)"
+    },
+    {
+      "name": "summer West: total minutes differ from winter and are larger",
+      "ok": true,
+      "detail": "105 min → 251 min"
+    },
+    {
+      "name": "date: returning to 2026-12-20 restores the East winter total and windows",
+      "ok": true,
+      "detail": {
+        "total": "1 h 45 min of direct sun",
+        "windows": "10:39 AM – 12:24 PM · 1 h 45 min"
+      }
+    },
+    {
+      "name": "mobile 390: document responds 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "screenshot: docs/screenshots/mobile-home.png is 390×844",
+      "ok": true,
+      "detail": "390×844"
+    },
+    {
+      "name": "mobile 390: East and West balcony cards are visible",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "mobile 390: status, advice, stats, chart, timeline and windows are all rendered",
+      "ok": true,
+      "detail": {
+        "status-band": true,
+        "status-heading": true,
+        "advice-text": true,
+        "total-sun": true,
+        "sky-chart": true,
+        "day-timeline": true,
+        "sun-windows": true
+      }
+    },
+    {
+      "name": "mobile 390: no horizontal overflow (scrollWidth <= innerWidth + 1)",
+      "ok": true,
+      "detail": "scrollWidth=390 innerWidth=390 bodyScrollWidth=390"
+    },
+    {
+      "name": "mobile 390: no clipped or off-screen labels",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "mobile 390: date-prev touch target is at least 44×44px",
+      "ok": true,
+      "detail": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "name": "mobile 390: date-next touch target is at least 44×44px",
+      "ok": true,
+      "detail": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "name": "mobile 390: today-button touch target is at least 44×44px",
+      "ok": true,
+      "detail": {
+        "width": 68,
+        "height": 44
+      }
+    },
+    {
+      "name": "mobile 390: add-spot touch target is at least 44×44px",
+      "ok": true,
+      "detail": {
+        "width": 118.7,
+        "height": 44
+      }
+    },
+    {
+      "name": "mobile 390: date-next advances the date by one day",
+      "ok": true,
+      "detail": "2026-12-20 → 2026-12-21"
+    },
+    {
+      "name": "mobile 390: today-button goes to today's date in Asia/Kolkata",
+      "ok": true,
+      "detail": "2026-12-20 (expected 2026-12-20)"
+    },
+    {
+      "name": "mobile 390: date input can be set back to 2026-12-20",
+      "ok": true,
+      "detail": "2026-12-20"
+    },
+    {
+      "name": "mobile 390: East winter sun-windows rows ≥1 after date interactions",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "10:39 AM – 12:24 PM · 1 h 45 min"
+        ]
+      }
+    },
+    {
+      "name": "mobile 360: document responds 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "mobile 360×800: no horizontal overflow (scrollWidth <= innerWidth + 1)",
+      "ok": true,
+      "detail": "scrollWidth=360 innerWidth=360 bodyScrollWidth=360"
+    },
+    {
+      "name": "mobile 360: East & West cards, sky chart, sun-windows and advice are rendered",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "mobile 360: East winter sun-windows rows ≥1",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "10:39 AM – 12:24 PM · 1 h 45 min"
+        ]
+      }
+    },
+    {
+      "name": "mobile 360: no clipped or off-screen labels",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "add: clicking add-spot opens the editor dialog",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "add: editor-name accepts 'North test'",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "add: city Jaipur is selected in editor-city",
+      "ok": true,
+      "detail": "Jaipur"
+    },
+    {
+      "name": "add: editor-compass exists and is visible",
+      "ok": true,
+      "detail": {
+        "tag": "div",
+        "svgChildren": 13,
+        "text": "N N 0° E 90° S 180° W 270°",
+        "width": 550,
+        "height": 64
+      }
+    },
+    {
+      "name": "add: editor-facing accepts numeric 0",
+      "ok": true,
+      "detail": "180 → 0"
+    },
+    {
+      "name": "add: editor-distance=10 and editor-height=5",
+      "ok": true,
+      "detail": {
+        "distance": "10",
+        "height": "5"
+      }
+    },
+    {
+      "name": "add: live preview recalculates after editing spot fields",
+      "ok": true,
+      "detail": {
+        "before": "Preview for Sun, 20 Dec 2026: 3 h 29 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 3 h 29 min of…",
+        "after": "Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 0 min of direct sun No direct sun on this date. OPPOSITE W…"
+      }
+    },
+    {
+      "name": "add: preview indicates no direct sun (or 0 min) for the north-facing spot on 2026-12-20",
+      "ok": true,
+      "detail": "Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 0 min of direct sun No direct sun on this date. OPPOSITE WALL 26.6° above horizon LONGEST WINDOW No sun window WINDOWS 0 windows Preview only — your…"
+    },
+    {
+      "name": "add: editor-save is enabled after the preview settles",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "add: POST /api/spots returned 201",
+      "ok": true,
+      "detail": "HTTP 201"
+    },
+    {
+      "name": "add: editor dialog closes after save",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "add: toast is shown after save",
+      "ok": true,
+      "detail": "Added “North test”."
+    },
+    {
+      "name": "add: new 'North test' card appears in the spots list",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "add: new 'North test' card is selected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "add: date stays 2026-12-20 after adding the spot",
+      "ok": true,
+      "detail": "2026-12-20"
+    },
+    {
+      "name": "add: advice starts with 'No direct sun reaches this spot on'",
+      "ok": true,
+      "detail": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction."
+    },
+    {
+      "name": "add: total-sun shows 0 min for the north-facing spot on 2026-12-20",
+      "ok": true,
+      "detail": "0 min of direct sun"
+    },
+    {
+      "name": "add: date is still 2026-12-20 when the no-sun verdict is shown",
+      "ok": true,
+      "detail": "2026-12-20"
+    },
+    {
+      "name": "add: API lists exactly one 'North test' spot",
+      "ok": true,
+      "detail": [
+        "East balcony",
+        "West balcony",
+        "North test"
+      ]
+    },
+    {
+      "name": "add: saved geometry is Jaipur, facing 0°, distance 10 m, height 5 m",
+      "ok": true,
+      "detail": {
+        "facingAzimuthDeg": 0,
+        "obstructionDistanceM": 10,
+        "obstructionHeightM": 5,
+        "latitude": 26.9124,
+        "longitude": 75.7873,
+        "timezone": "Asia/Kolkata",
+        "cityLabel": "Jaipur"
+      }
+    },
+    {
+      "name": "add: API reports zero sun minutes and no intervals for 'North test' on 2026-12-20",
+      "ok": true,
+      "detail": {
+        "totalSunMinutes": 0,
+        "intervals": []
+      }
+    },
+    {
+      "name": "add: UI total equals API total for 'North test' as displayed",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "delete: editor-delete button is available in the editor",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "delete: confirmation appears with confirm-delete and confirm-cancel",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "delete: cancel dismisses the confirmation without deleting",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "delete: after cancelling, 'North test' still exists in the list",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "delete: editor is open for the confirming delete attempt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "delete: DELETE /api/spots/:id returned 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "delete: 'North test' card is removed after confirming",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "delete: toast is shown after deleting",
+      "ok": true,
+      "detail": "Deleted “North test”."
+    },
+    {
+      "name": "delete: 'North test' is still gone after a page reload",
+      "ok": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "delete: API no longer lists 'North test'",
+      "ok": true,
+      "detail": [
+        "East balcony",
+        "West balcony"
+      ]
+    },
+    {
+      "name": "edit: starting East winter total matches the recorded baseline",
+      "ok": true,
+      "detail": {
+        "ui": "1 h 45 min of direct sun",
+        "api": 104.5,
+        "baselineUi": "1 h 45 min of direct sun"
+      }
+    },
+    {
+      "name": "edit: East balcony starts at the seeded 12 m wall height before editing",
+      "ok": true,
+      "detail": "obstructionHeightM=12"
+    },
+    {
+      "name": "edit: editor opens with East balcony's saved wall height (12)",
+      "ok": true,
+      "detail": "editor-height=12, saved=12"
+    },
+    {
+      "name": "edit: editor-height accepts 40",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "edit: live preview recalculates after raising the opposite wall to 40 m",
+      "ok": true,
+      "detail": {
+        "before": "Preview for Sun, 20 Dec 2026: 1 h 45 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 1 h 45 min of direct su…",
+        "after": "Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 0 min of direct sun No direct sun on this date. OPPOSITE WALL 65.8° …"
+      }
+    },
+    {
+      "name": "edit: preview total minutes decrease when the wall goes 12 m → 40 m",
+      "ok": true,
+      "detail": "105 → 0 min"
+    },
+    {
+      "name": "edit: editor-save is enabled after the preview settles",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "edit: PUT /api/spots/:id returned 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "edit: editor dialog closes after save",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "edit: toast is shown after save",
+      "ok": true,
+      "detail": "Saved “East balcony”."
+    },
+    {
+      "name": "edit: main total-sun shrinks after saving the 40 m wall",
+      "ok": true,
+      "detail": "1 h 45 min of direct sun (105 min) → 0 min of direct sun (0 min)"
+    },
+    {
+      "name": "edit: API total equals UI total after save as displayed and is below baseline",
+      "ok": true,
+      "detail": {
+        "api": 0,
+        "ui": 0,
+        "baseline": 104.5
+      }
+    },
+    {
+      "name": "edit: saved East balcony has height 40, facing 90° and distance 18 m",
+      "ok": true,
+      "detail": {
+        "facingAzimuthDeg": 90,
+        "obstructionDistanceM": 18,
+        "obstructionHeightM": 40
+      }
+    },
+    {
+      "name": "edit: sun-window rows shrink (or clear) after raising the wall to 40 m",
+      "ok": true,
+      "detail": {
+        "rowsBefore": 1,
+        "rowsAfter": 0,
+        "totalAfter": 0,
+        "windowsTextAfter": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all …"
+      }
+    },
+    {
+      "name": "edit: sky chart DOM updates when the opposite wall rises to 40 m",
+      "ok": true,
+      "detail": {
+        "before": "[object Object]",
+        "after": "[object Object]"
+      }
+    },
+    {
+      "name": "edit: timeline DOM updates when the opposite wall rises to 40 m",
+      "ok": true,
+      "detail": {
+        "before": "[object Object]",
+        "after": "[object Object]"
+      }
+    },
+    {
+      "name": "edit: after refresh (2026-12-20 re-applied) East balcony's lowered total persists",
+      "ok": true,
+      "detail": {
+        "before": 105,
+        "afterSave": 0,
+        "afterReload": 0,
+        "dateAfterReload": "2026-12-20"
+      }
+    },
+    {
+      "name": "edit: API after reload confirms saved height 40 and the lowered total",
+      "ok": true,
+      "detail": {
+        "height": 40,
+        "apiTotal": 0,
+        "uiTotal": 0
+      }
+    },
+    {
+      "name": "restore: editor opened with persisted height 40 and accepts 12",
+      "ok": true,
+      "detail": "40 → 12; preview \"Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 2…\" → \"Preview for Sun, 20 Dec 2026: 1 h 45 min of direct sun. LIVE PREVIEW S…\""
+    },
+    {
+      "name": "restore: PUT restoring height 12 returned 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "restore: editor dialog closes after restoring",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "restore: East balcony total returns to the 12 m baseline",
+      "ok": true,
+      "detail": "0 → 105 min (baseline 105)"
+    },
+    {
+      "name": "a11y: document has a lang attribute and non-empty title",
+      "ok": true,
+      "detail": {
+        "lang": "en",
+        "title": "Dhoop — When winter sun finds your spot"
+      }
+    },
+    {
+      "name": "a11y: visible headings include an h1",
+      "ok": true,
+      "detail": [
+        {
+          "tag": "h1",
+          "text": "dhoop."
+        },
+        {
+          "tag": "h2",
+          "text": "Your spots"
+        },
+        {
+          "tag": "h2",
+          "text": "Sun is down"
+        },
+        {
+          "tag": "h3",
+          "text": "Where the sun travels"
+        },
+        {
+          "tag": "h3",
+          "text": "Sun windows"
+        },
+        {
+          "tag": "h2",
+          "text": "Compare two spots"
+        }
+      ]
+    },
+    {
+      "name": "a11y: every visible button/link has an accessible name",
+      "ok": true,
+      "detail": {
+        "count": 9,
+        "unnamed": []
+      }
+    },
+    {
+      "name": "a11y: header, main and footer landmarks are present",
+      "ok": true,
+      "detail": {
+        "header": true,
+        "main": true,
+        "nav": true,
+        "footer": true
+      }
+    },
+    {
+      "name": "a11y: every visible image has an alt attribute",
+      "ok": true,
+      "detail": "imgsWithoutAlt=0"
+    },
+    {
+      "name": "keyboard: Tab traversal reaches the date-input",
+      "ok": true,
+      "detail": {
+        "stops": 9,
+        "seenKeys": {
+          "app-shell": 0,
+          "date-prev": 1,
+          "date-input": 2,
+          "date-next": 6,
+          "today-button": 7,
+          "add-spot": 8
+        }
+      }
+    },
+    {
+      "name": "keyboard: Tab traversal reaches add-spot",
+      "ok": true,
+      "detail": {
+        "stops": 9,
+        "seenKeys": {
+          "app-shell": 0,
+          "date-prev": 1,
+          "date-input": 2,
+          "date-next": 6,
+          "today-button": 7,
+          "add-spot": 8
+        }
+      }
+    },
+    {
+      "name": "keyboard: date-input shows a visible focus indicator when focused",
+      "ok": true,
+      "detail": {
+        "outline": "solid 2px rgb(31, 41, 51)",
+        "boxShadow": "none",
+        "name": "Date to calculate: Sunday, 20 December 2026"
+      }
+    },
+    {
+      "name": "keyboard: add-spot shows a visible focus indicator when focused",
+      "ok": true,
+      "detail": {
+        "outline": "solid 2px rgb(31, 41, 51)",
+        "boxShadow": "none",
+        "name": "Add spot"
+      }
+    },
+    {
+      "name": "keyboard: Space activates the date-next button (next day)",
+      "ok": true,
+      "detail": "2026-12-20 → 2026-12-21"
+    },
+    {
+      "name": "keyboard: Enter activates the date-prev button (previous day)",
+      "ok": true,
+      "detail": "2026-12-21 → 2026-12-20"
+    },
+    {
+      "name": "keyboard: add-spot can be focused via Tab",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "keyboard: Enter on add-spot opens the editor dialog",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "keyboard: focus stays trapped inside the editor dialog across 30 Tab presses",
+      "ok": true,
+      "detail": {
+        "stops": 30,
+        "visited": [
+          "editor-city",
+          "editor-cityLabel",
+          "editor-advanced-toggle",
+          "editor-facing",
+          "editor-facing-slider",
+          "Face North (0° from north)",
+          "Face East (90° from north)",
+          "Face South (180° from north)",
+          "Face West (270° from north)",
+          "editor-distance",
+          "editor-distance-slider",
+          "editor-height",
+          "editor-height-slider",
+          "editor-cancel",
+          "editor-save",
+          "editor-close",
+          "editor-name"
+        ]
+      }
+    },
+    {
+      "name": "a11y: every editor form control has an accessible label (label / aria-label / aria-labelledby / legend)",
+      "ok": true,
+      "detail": {
+        "controls": 12,
+        "unlabeled": []
+      }
+    },
+    {
+      "name": "a11y: every editor button has an accessible name",
+      "ok": true,
+      "detail": {
+        "buttons": 8,
+        "unnamed": []
+      }
+    },
+    {
+      "name": "keyboard: Escape closes the editor dialog",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "keyboard: focus returns to add-spot after Escape closes the dialog",
+      "ok": true,
+      "detail": {
+        "tag": "button",
+        "testid": "add-spot",
+        "name": "Add spot"
+      }
+    },
+    {
+      "name": "today: today-button sets the date to today's date in Asia/Kolkata",
+      "ok": true,
+      "detail": "2026-12-20 vs 2026-12-20"
+    },
+    {
+      "name": "today: current-marker is visible when viewing today",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "a11y: prefers-reduced-motion is emulated as 'reduce'",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "a11y: current-marker animation/transition is suppressed under reduced motion",
+      "ok": true,
+      "detail": {
+        "animationName": "none",
+        "animationDuration": "1e-06s",
+        "animationIterationCount": "1",
+        "transitionDuration": "1e-06s",
+        "transitionProperty": "all"
+      }
+    },
+    {
+      "name": "cleanup: live table left with no QA spot edits (North test removed, East restored)",
+      "ok": true,
+      "detail": {
+        "deletedNorth": 0,
+        "restoredEast": {
+          "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+          "alreadyBaseline": true
+        },
+        "final": [
+          {
+            "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+            "name": "East balcony",
+            "facingAzimuthDeg": 90,
+            "obstructionDistanceM": 18,
+            "obstructionHeightM": 12
+          },
+          {
+            "spotId": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+            "name": "West balcony",
+            "facingAzimuthDeg": 270,
+            "obstructionDistanceM": 18,
+            "obstructionHeightM": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "runtime: no console errors",
+      "ok": true,
+      "detail": "0 console errors"
+    },
+    {
+      "name": "runtime: no uncaught page errors",
+      "ok": true,
+      "detail": "0 page errors"
+    },
+    {
+      "name": "runtime: no failed network requests",
+      "ok": true,
+      "detail": "0 failed requests"
+    },
+    {
+      "name": "runtime: no HTTP 4xx/5xx responses (incl. favicon)",
+      "ok": true,
+      "detail": "0 error responses"
+    }
+  ],
+  "advisories": [],
+  "failures": [],
+  "failureCount": 0,
+  "checkCount": 187,
+  "values": {
+    "initialFirstLoadVisible": {
+      "status-band": true,
+      "status-heading": true,
+      "advice-text": true,
+      "total-sun": true,
+      "longest-window": true,
+      "sun-windows": true,
+      "sky-chart": true,
+      "day-timeline": true
+    },
+    "initialLoad": {
+      "initialDate": "2026-12-20",
+      "todayIST": "2026-12-20",
+      "isToday": true,
+      "firstLoad": {
+        "status-band": true,
+        "status-heading": true,
+        "advice-text": true,
+        "total-sun": true,
+        "longest-window": true,
+        "sun-windows": true,
+        "sky-chart": true,
+        "day-timeline": true
+      }
+    },
+    "initialTodayStatus": {
+      "heading": "Sun is down",
+      "markerVisible": true
+    },
+    "dateSetWinter": {
+      "changed": false,
+      "status": null,
+      "value": "2026-12-20",
+      "from": "2026-12-20"
+    },
+    "winterEastUi": {
+      "status": "Sun is down",
+      "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+      "totalText": "1 h 45 min of direct sun",
+      "totalMinutes": 105,
+      "longestText": "Longest window 10:39 AM – 12:24 PM · 1 h 45 min",
+      "longestMinutes": 105,
+      "windowsText": "10:39 AM – 12:24 PM · 1 h 45 min",
+      "windowsRows": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "10:39 AM – 12:24 PM · 1 h 45 min"
+        ]
+      },
+      "dateValue": "2026-12-20"
+    },
+    "winterEastServer": {
+      "date": "2026-12-20",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:53:17.948Z",
+      "sunrise": "2026-12-20T01:45:02.577Z",
+      "sunset": "2026-12-20T12:03:36.327Z",
+      "solarNoon": "2026-12-20T06:54:19.232Z",
+      "daylightMinutes": 618.56,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 104.5,
+      "longestWindow": {
+        "start": "2026-12-20T05:09:49.687Z",
+        "end": "2026-12-20T06:54:19.687Z",
+        "durationMinutes": 104.5
+      },
+      "intervals": [
+        {
+          "start": "2026-12-20T05:09:49.687Z",
+          "end": "2026-12-20T06:54:19.687Z",
+          "durationMinutes": 104.5
+        }
+      ],
+      "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+      "current": {
+        "at": "2026-12-19T18:53:17.948Z",
+        "state": "down",
+        "altitudeDeg": -86.504,
+        "azimuthDeg": 357.059,
+        "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+        "nextTransitionTo": "shade",
+        "message": "Sun is down. First sun window: 10:39 AM–12:24 PM."
+      },
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 39.649,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2026-12-20T06:50:00.000Z",
+        "altitudeDeg": 39.649,
+        "azimuthDeg": 178.711,
+        "state": "sun"
+      }
+    },
+    "eastChartSig": {
+      "testid": "sky-chart",
+      "htmlLength": 5893,
+      "htmlHash": "5bfcfcd1",
+      "shapeCount": 20,
+      "pathLength": 287.1,
+      "bars": [],
+      "textLength": 0
+    },
+    "eastTimelineSig": {
+      "testid": "day-timeline",
+      "htmlLength": 3248,
+      "htmlHash": "9fa60305",
+      "shapeCount": 17,
+      "pathLength": 22.4,
+      "bars": [],
+      "textLength": 0
+    },
+    "winterWestServer": {
+      "date": "2026-12-20",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:53:18.052Z",
+      "sunrise": "2026-12-20T01:45:02.577Z",
+      "sunset": "2026-12-20T12:03:36.327Z",
+      "solarNoon": "2026-12-20T06:54:19.232Z",
+      "daylightMinutes": 618.56,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 104.49,
+      "longestWindow": {
+        "start": "2026-12-20T06:54:19.687Z",
+        "end": "2026-12-20T08:38:48.984Z",
+        "durationMinutes": 104.49
+      },
+      "intervals": [
+        {
+          "start": "2026-12-20T06:54:19.687Z",
+          "end": "2026-12-20T08:38:48.984Z",
+          "durationMinutes": 104.49
+        }
+      ],
+      "advice": "Sun is down. First sun window: 12:24 PM–2:08 PM.",
+      "current": {
+        "at": "2026-12-19T18:53:18.052Z",
+        "state": "down",
+        "altitudeDeg": -86.504,
+        "azimuthDeg": 357.065,
+        "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+        "nextTransitionTo": "shade",
+        "message": "Sun is down. First sun window: 12:24 PM–2:08 PM."
+      },
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 39.649,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2026-12-20T06:50:00.000Z",
+        "altitudeDeg": 39.649,
+        "azimuthDeg": 178.711,
+        "state": "shade"
+      }
+    },
+    "skyChart": {
+      "rootTag": "svg",
+      "svgCount": 1,
+      "geometry": [
+        {
+          "width": 486,
+          "height": 267,
+          "shapeCount": 20,
+          "pathsWithLength": 4,
+          "totalPathLength": 287.1,
+          "nonzeroBBoxShapes": 20
+        }
+      ],
+      "svgText": "0° 30° 60° 90° N E S W N In front of this spot Opposite wall · 34°",
+      "htmlText": "Sky path for East balcony on Sun, 20 Dec 2026Sky path for East balcony on Sun, 20 Dec 2026. The spot faces East 90 degrees. Azimuth runs along the bottom from north on the left, through east, south and west, back to north on the right. Altitude above the horizon runs up the left from 0 to 90 degrees. A pale band marks the half-space in front of the spot. A dark line marks the top of the opposite wall, which blocks the sun below 33.7° across that band. Sunrise is at 7:15 AM and sunset is at 5:33 PM local time. Solid amber line segments show direct sun; dashed slate portions are daylight blocked by the wall or outside the half-space in front. Direct sun windows: 10:39 AM – 12:24 PM. At the current time the sun is below the horizon.0°30°60°90°NESWNIn front of this spotOpposite wall · 34°",
+      "summaryText": "Sky path for East balcony on Sun, 20 Dec 2026 Sky path for East balcony on Sun, 20 Dec 2026. The spot faces East 90 degrees. Azimuth runs along the bottom from north on the left, through east, south and west, back to north on the right. Altitude above the horizon runs up the left from 0 to 90 degrees. A pale band marks the half-space in front of the spot. A dark line marks the top of the opposite wall, which blocks the sun below 33.7° across that band. Sunrise is at 7:15 AM and sunset is at 5:33 PM local time. Solid amber line segments show direct sun; dashed slate portions are daylight blocked by the wall or outside the half-space in front. Direct sun windows: 10:39 AM – 12:24 PM. At the current time the sun is below the horizon.",
+      "summaryChunks": [
+        {
+          "source": "chart-root:aria-labelledby#sky-r0-title",
+          "text": "Sky path for East balcony on Sun, 20 Dec 2026"
+        },
+        {
+          "source": "chart-root:aria-labelledby#sky-r0-desc",
+          "text": "Sky path for East balcony on Sun, 20 Dec 2026. The spot faces East 90 degrees. Azimuth runs along the bottom from north on the left, through east, south and west, back to north on the right. Altitude above the horizon runs up the left from 0 to 90 degrees. A pale band marks the half-space in front of the spot. A dark line marks the top of the opposite wall, which blocks the sun below 33.7° across that band. Sunrise is at 7:15 AM and sunset is at 5:33 PM local time. Solid amber line segments show direct sun; dashed slate portions are daylight blocked by the wall or outside the half-space in front. Direct sun windows: 10:39 AM – 12:24 PM. At the current time the sun is below the horizon."
+        }
+      ],
+      "cardinals": {
+        "N": true,
+        "E": true,
+        "S": true,
+        "W": true
+      }
+    },
+    "skyChartShotElement": {
+      "tag": "section",
+      "testid": "sky-chart-card",
+      "width": 528,
+      "height": 441,
+      "textSnippet": "SKY PATH Where the sun travels Facing East · 90° In front of this spot Direct sun Daylight, blocked "
+    },
+    "compare": {
+      "a": {
+        "label": "East balcony",
+        "tag": "select",
+        "value": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+        "fields": {
+          "compare-status": {
+            "exists": true,
+            "visible": true,
+            "text": "Sun is down"
+          },
+          "compare-total": {
+            "exists": true,
+            "visible": true,
+            "text": "1 h 45 min of direct sun"
+          },
+          "compare-longest": {
+            "exists": true,
+            "visible": true,
+            "text": "10:39 AM – 12:24 PM · 1 h 45 min"
+          },
+          "compare-windows": {
+            "exists": true,
+            "visible": true,
+            "text": "10:39 AM – 12:24 PM · 1 h 45 min"
+          }
+        },
+        "bar": {
+          "tag": "div",
+          "role": null,
+          "width": 425,
+          "height": 10,
+          "parentWidth": 427,
+          "parentTag": "div",
+          "parentDisplay": "block",
+          "childCount": 0,
+          "mode": "fill-in-parent",
+          "fillWidth": 425,
+          "trackWidth": 427,
+          "fraction": 0.995,
+          "inlineWidth": "100%",
+          "ariaValueNow": null,
+          "ariaValueMax": null,
+          "background": "rgba(0, 0, 0, 0)",
+          "exists": true,
+          "visible": true
+        }
+      },
+      "b": {
+        "label": "West balcony",
+        "tag": "select",
+        "value": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+        "fields": {
+          "compare-status": {
+            "exists": true,
+            "visible": true,
+            "text": "Sun is down"
+          },
+          "compare-total": {
+            "exists": true,
+            "visible": true,
+            "text": "1 h 45 min of direct sun"
+          },
+          "compare-longest": {
+            "exists": true,
+            "visible": true,
+            "text": "12:24 PM – 2:08 PM · 1 h 45 min"
+          },
+          "compare-windows": {
+            "exists": true,
+            "visible": true,
+            "text": "12:24 PM – 2:08 PM · 1 h 45 min"
+          }
+        },
+        "bar": {
+          "tag": "div",
+          "role": null,
+          "width": 425,
+          "height": 10,
+          "parentWidth": 427,
+          "parentTag": "div",
+          "parentDisplay": "block",
+          "childCount": 0,
+          "mode": "fill-in-parent",
+          "fillWidth": 425,
+          "trackWidth": 427,
+          "fraction": 0.995,
+          "inlineWidth": "99.99%",
+          "ariaValueNow": null,
+          "ariaValueMax": null,
+          "background": "rgba(0, 0, 0, 0)",
+          "exists": true,
+          "visible": true
+        }
+      },
+      "totalA": 105,
+      "totalB": 105
+    },
+    "compareSwap": {
+      "attempted": true,
+      "after": {
+        "select": "West balcony",
+        "total": "1 h 45 min of direct sun",
+        "status": "Sun is down",
+        "windows": "12:24 PM – 2:08 PM · 1 h 45 min"
+      },
+      "matchesB": true,
+      "changedFromEast": true,
+      "restored": true
+    },
+    "westSelectResponseStatus": null,
+    "winterWestUi": {
+      "status": "Sun is down",
+      "advice": "Sun is down. First sun window: 12:24 PM–2:08 PM.",
+      "totalText": "1 h 45 min of direct sun",
+      "totalMinutes": 105,
+      "longestText": "Longest window 12:24 PM – 2:08 PM · 1 h 45 min",
+      "longestMinutes": 105,
+      "windowsText": "12:24 PM – 2:08 PM · 1 h 45 min",
+      "windowsRows": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "12:24 PM – 2:08 PM · 1 h 45 min"
+        ]
+      },
+      "dateValue": "2026-12-20"
+    },
+    "winterCompare": {
+      "eastTotalMinutes": 105,
+      "westTotalMinutes": 105,
+      "eastWindows": [
+        {
+          "start": "2026-12-20T05:09:49.687Z",
+          "end": "2026-12-20T06:54:19.687Z",
+          "durationMinutes": 104.5
+        }
+      ],
+      "westWindows": [
+        {
+          "start": "2026-12-20T06:54:19.687Z",
+          "end": "2026-12-20T08:38:48.984Z",
+          "durationMinutes": 104.49
+        }
+      ],
+      "eastAdvice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+      "westAdvice": "Sun is down. First sun window: 12:24 PM–2:08 PM.",
+      "adviceChanged": true
+    },
+    "winterEastAfterReturn": {
+      "status": "Sun is down",
+      "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+      "totalText": "1 h 45 min of direct sun",
+      "totalMinutes": 105,
+      "longestText": "Longest window 10:39 AM – 12:24 PM · 1 h 45 min",
+      "longestMinutes": 105,
+      "windowsText": "10:39 AM – 12:24 PM · 1 h 45 min",
+      "windowsRows": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "10:39 AM – 12:24 PM · 1 h 45 min"
+        ]
+      },
+      "dateValue": "2026-12-20"
+    },
+    "dateSetSummer": {
+      "changed": true,
+      "status": 200,
+      "value": "2027-06-21",
+      "from": "2026-12-20"
+    },
+    "summerEastUi": {
+      "status": "Sun on this date",
+      "advice": "Best window on Mon, 21 Jun: 8:17 AM–12:28 PM (4 h 11 min).",
+      "totalText": "4 h 11 min of direct sun",
+      "totalMinutes": 251,
+      "longestText": "Longest window 8:17 AM – 12:28 PM · 4 h 11 min",
+      "longestMinutes": 251,
+      "windowsText": "8:17 AM – 12:28 PM · 4 h 11 min",
+      "windowsRows": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "8:17 AM – 12:28 PM · 4 h 11 min"
+        ]
+      },
+      "dateValue": "2027-06-21"
+    },
+    "summerEastServer": {
+      "date": "2027-06-21",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:53:53.006Z",
+      "sunrise": "2027-06-21T00:07:40.312Z",
+      "sunset": "2027-06-21T13:49:29.531Z",
+      "solarNoon": "2027-06-21T06:58:34.741Z",
+      "daylightMinutes": 821.82,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 251.02,
+      "longestWindow": {
+        "start": "2027-06-21T02:47:33.984Z",
+        "end": "2027-06-21T06:58:34.921Z",
+        "durationMinutes": 251.02
+      },
+      "intervals": [
+        {
+          "start": "2027-06-21T02:47:33.984Z",
+          "end": "2027-06-21T06:58:34.921Z",
+          "durationMinutes": 251.02
+        }
+      ],
+      "advice": "Best window on Mon, 21 Jun: 8:17 AM–12:28 PM (4 h 11 min).",
+      "current": null,
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 86.51,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2027-06-21T07:00:00.000Z",
+        "altitudeDeg": 86.51,
+        "azimuthDeg": 185.361,
+        "state": "shade"
+      }
+    },
+    "summerEastAdviceChanged": true,
+    "noonAltitude": {
+      "winter": 39.649,
+      "summer": 86.51
+    },
+    "dateContext": {
+      "inputValue": "2027-06-21",
+      "bodyMentions2027": true,
+      "bodyMentions21Jun": true
+    },
+    "summerWestUi": {
+      "status": "Sun on this date",
+      "advice": "Best window on Mon, 21 Jun: 12:28 PM–4:39 PM (4 h 11 min).",
+      "totalText": "4 h 11 min of direct sun",
+      "totalMinutes": 251,
+      "longestText": "Longest window 12:28 PM – 4:39 PM · 4 h 11 min",
+      "longestMinutes": 251,
+      "windowsText": "12:28 PM – 4:39 PM · 4 h 11 min",
+      "windowsRows": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "12:28 PM – 4:39 PM · 4 h 11 min"
+        ]
+      },
+      "dateValue": "2027-06-21"
+    },
+    "summerWestServer": {
+      "date": "2027-06-21",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:54:07.151Z",
+      "sunrise": "2027-06-21T00:07:40.312Z",
+      "sunset": "2027-06-21T13:49:29.531Z",
+      "solarNoon": "2027-06-21T06:58:34.741Z",
+      "daylightMinutes": 821.82,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 251.02,
+      "longestWindow": {
+        "start": "2027-06-21T06:58:34.921Z",
+        "end": "2027-06-21T11:09:35.859Z",
+        "durationMinutes": 251.02
+      },
+      "intervals": [
+        {
+          "start": "2027-06-21T06:58:34.921Z",
+          "end": "2027-06-21T11:09:35.859Z",
+          "durationMinutes": 251.02
+        }
+      ],
+      "advice": "Best window on Mon, 21 Jun: 12:28 PM–4:39 PM (4 h 11 min).",
+      "current": null,
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 86.51,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2027-06-21T07:00:00.000Z",
+        "altitudeDeg": 86.51,
+        "azimuthDeg": 185.361,
+        "state": "sun"
+      }
+    },
+    "dateSetBackToWinter": {
+      "changed": true,
+      "status": 200,
+      "value": "2026-12-20",
+      "from": "2027-06-21"
+    },
+    "winterEastAfterRoundTrip": {
+      "status": "Sun is down",
+      "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+      "totalText": "1 h 45 min of direct sun",
+      "totalMinutes": 105,
+      "longestText": "Longest window 10:39 AM – 12:24 PM · 1 h 45 min",
+      "longestMinutes": 105,
+      "windowsText": "10:39 AM – 12:24 PM · 1 h 45 min",
+      "windowsRows": {
+        "count": 1,
+        "mode": "semantic-rows",
+        "sample": [
+          "10:39 AM – 12:24 PM · 1 h 45 min"
+        ]
+      },
+      "dateValue": "2026-12-20"
+    },
+    "addEditorTitle": "Add a spot",
+    "addCityControl": {
+      "tag": "select",
+      "shown": "Jaipur",
+      "options": [
+        {
+          "value": "Jaipur",
+          "text": "Jaipur"
+        },
+        {
+          "value": "Delhi",
+          "text": "Delhi"
+        },
+        {
+          "value": "Mumbai",
+          "text": "Mumbai"
+        },
+        {
+          "value": "Bengaluru",
+          "text": "Bengaluru"
+        },
+        {
+          "value": "Srinagar",
+          "text": "Srinagar"
+        },
+        {
+          "value": "Leh",
+          "text": "Leh"
+        },
+        {
+          "value": "custom",
+          "text": "Custom location"
+        }
+      ]
+    },
+    "addCompass": {
+      "tag": "div",
+      "svgChildren": 13,
+      "text": "N N 0° E 90° S 180° W 270°",
+      "width": 550,
+      "height": 64
+    },
+    "addPreviewPending": {
+      "observed": true,
+      "signal": "preview-aria-busy"
+    },
+    "addToast": "Added “North test”.",
+    "northTest": {
+      "spotId": "1461740a-5dd2-49f9-8ded-590af1edaddd",
+      "previewOpening": "Preview for Sun, 20 Dec 2026: 3 h 29 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 3 h 29 min of direct sun 10:39 AM – 2:08 PM · 3 h 29 min OPPOSITE WALL 33.7° above horizon LONGEST WINDOW 3 h 29 min WINDOWS 1 window Preview only — your draft isn’t saved yet. Uses the date selected in the header.",
+      "previewFinal": "Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 0 min of direct sun No direct sun on this date. OPPOSITE WALL 26.6° above horizon LONGEST WINDOW No sun window WINDOWS 0 windows Preview only — your draft isn’t saved yet. Uses the date selected in the header.",
+      "pendingObserved": {
+        "observed": true,
+        "signal": "preview-aria-busy"
+      },
+      "savedSpot": {
+        "facingAzimuthDeg": 0,
+        "obstructionDistanceM": 10,
+        "obstructionHeightM": 5,
+        "latitude": 26.9124,
+        "longitude": 75.7873,
+        "timezone": "Asia/Kolkata",
+        "cityLabel": "Jaipur"
+      },
+      "ui": {
+        "status": "Sun is down",
+        "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+        "totalText": "0 min of direct sun",
+        "totalMinutes": 0,
+        "longestText": "No sun window",
+        "windowsText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed parts of the sky path show that daylight.",
+        "windowsRows": {
+          "count": 0,
+          "mode": "empty-state",
+          "sample": [],
+          "emptyText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed part"
+        },
+        "dateValue": "2026-12-20"
+      },
+      "server": {
+        "date": "2026-12-20",
+        "timezone": "Asia/Kolkata",
+        "computedAt": "2026-12-19T18:54:35.551Z",
+        "sunrise": "2026-12-20T01:45:02.577Z",
+        "sunset": "2026-12-20T12:03:36.327Z",
+        "solarNoon": "2026-12-20T06:54:19.232Z",
+        "daylightMinutes": 618.56,
+        "obstructionElevationDeg": 26.565,
+        "totalSunMinutes": 0,
+        "longestWindow": null,
+        "intervals": [],
+        "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+        "current": {
+          "at": "2026-12-19T18:54:35.551Z",
+          "state": "down",
+          "altitudeDeg": -86.507,
+          "azimuthDeg": 1.926,
+          "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+          "nextTransitionTo": "shade",
+          "message": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction."
+        },
+        "skyPathCount": 146,
+        "skyPathMaxAltitudeDeg": 39.649,
+        "skyPathAltitudeAtSolarNoonDeg": {
+          "at": "2026-12-20T06:50:00.000Z",
+          "altitudeDeg": 39.649,
+          "azimuthDeg": 178.711,
+          "state": "shade"
+        }
+      }
+    },
+    "deleteConfirmText": "Delete “North test”? This removes the spot from the shared workspace for everyone using it. It can’t be undone. Cancel Delete spot",
+    "deleteToast": "Deleted “North test”.",
+    "deleteNorth": {
+      "deleted": true,
+      "countAfterReload": 0,
+      "finalNames": [
+        "East balcony",
+        "West balcony"
+      ]
+    },
+    "editPreviewPending": {
+      "observed": true,
+      "signal": "preview-aria-busy"
+    },
+    "editToast": "Saved “East balcony”.",
+    "eastAfterSaveSig": {
+      "postChartSig": {
+        "testid": "sky-chart",
+        "htmlLength": 5174,
+        "htmlHash": "933445d5",
+        "shapeCount": 17,
+        "pathLength": 247.5,
+        "bars": [],
+        "textLength": 0
+      },
+      "postTimelineSig": {
+        "testid": "day-timeline",
+        "htmlLength": 3251,
+        "htmlHash": "e9724f05",
+        "shapeCount": 16,
+        "pathLength": 22.4,
+        "bars": [],
+        "textLength": 0
+      }
+    },
+    "editDateAfterReload": "2026-12-20",
+    "eastEdit": {
+      "baseline": {
+        "totalText": "1 h 45 min of direct sun",
+        "totalMinutes": 105,
+        "longestText": "Longest window 10:39 AM – 12:24 PM · 1 h 45 min",
+        "windowsText": "10:39 AM – 12:24 PM · 1 h 45 min",
+        "windowsRows": {
+          "count": 1,
+          "mode": "semantic-rows",
+          "sample": [
+            "10:39 AM – 12:24 PM · 1 h 45 min"
+          ]
+        },
+        "server": {
+          "date": "2026-12-20",
+          "timezone": "Asia/Kolkata",
+          "computedAt": "2026-12-19T18:54:43.337Z",
+          "sunrise": "2026-12-20T01:45:02.577Z",
+          "sunset": "2026-12-20T12:03:36.327Z",
+          "solarNoon": "2026-12-20T06:54:19.232Z",
+          "daylightMinutes": 618.56,
+          "obstructionElevationDeg": 33.69,
+          "totalSunMinutes": 104.5,
+          "longestWindow": {
+            "start": "2026-12-20T05:09:49.687Z",
+            "end": "2026-12-20T06:54:19.687Z",
+            "durationMinutes": 104.5
+          },
+          "intervals": [
+            {
+              "start": "2026-12-20T05:09:49.687Z",
+              "end": "2026-12-20T06:54:19.687Z",
+              "durationMinutes": 104.5
+            }
+          ],
+          "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+          "current": {
+            "at": "2026-12-19T18:54:43.337Z",
+            "state": "down",
+            "altitudeDeg": -86.505,
+            "azimuthDeg": 2.414,
+            "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+            "nextTransitionTo": "shade",
+            "message": "Sun is down. First sun window: 10:39 AM–12:24 PM."
+          },
+          "skyPathCount": 146,
+          "skyPathMaxAltitudeDeg": 39.649,
+          "skyPathAltitudeAtSolarNoonDeg": {
+            "at": "2026-12-20T06:50:00.000Z",
+            "altitudeDeg": 39.649,
+            "azimuthDeg": 178.711,
+            "state": "sun"
+          }
+        }
+      },
+      "previewBefore": "Preview for Sun, 20 Dec 2026: 1 h 45 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 1 h 45 min of direct sun 10:39 AM – 12:24 PM · 1 h 45 min OPPOSITE WALL 33.7° above horizon LONGEST WINDOW 1 h 45 min WINDOWS 1 window Preview only — your draft isn’t saved yet. Uses the date selected in the header.",
+      "previewAfter": "Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 0 min of direct sun No direct sun on this date. OPPOSITE WALL 65.8° above horizon LONGEST WINDOW No sun window WINDOWS 0 windows Preview only — your draft isn’t saved yet. Uses the date selected in the header.",
+      "previewMinutesBefore": 105,
+      "previewMinutesAfter": 0,
+      "pendingObserved": {
+        "observed": true,
+        "signal": "preview-aria-busy"
+      },
+      "postEdit": {
+        "status": "Sun is down",
+        "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+        "totalText": "0 min of direct sun",
+        "totalMinutes": 0,
+        "longestText": "No sun window",
+        "windowsText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed parts of the sky path show that daylight.",
+        "windowsRows": {
+          "count": 0,
+          "mode": "empty-state",
+          "sample": [],
+          "emptyText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed part"
+        },
+        "dateValue": "2026-12-20"
+      },
+      "postReload": {
+        "status": "Sun is down",
+        "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+        "totalText": "0 min of direct sun",
+        "totalMinutes": 0,
+        "windowsText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed parts of the sky path show that daylight.",
+        "windowsRows": {
+          "count": 0,
+          "mode": "empty-state",
+          "sample": [],
+          "emptyText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed part"
+        },
+        "dateAfterReload": "2026-12-20"
+      },
+      "restored": {
+        "status": "Sun is down",
+        "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+        "totalText": "1 h 45 min of direct sun",
+        "totalMinutes": 105,
+        "windowsText": "10:39 AM – 12:24 PM · 1 h 45 min",
+        "windowsRows": {
+          "count": 1,
+          "mode": "semantic-rows",
+          "sample": [
+            "10:39 AM – 12:24 PM · 1 h 45 min"
+          ]
+        }
+      },
+      "savedGeometry": {
+        "facingAzimuthDeg": 90,
+        "obstructionDistanceM": 18,
+        "obstructionHeightM": 40
+      },
+      "editedSpot": {
+        "apiPostEdit": {
+          "date": "2026-12-20",
+          "timezone": "Asia/Kolkata",
+          "computedAt": "2026-12-19T18:54:47.743Z",
+          "sunrise": "2026-12-20T01:45:02.577Z",
+          "sunset": "2026-12-20T12:03:36.327Z",
+          "solarNoon": "2026-12-20T06:54:19.232Z",
+          "daylightMinutes": 618.56,
+          "obstructionElevationDeg": 65.772,
+          "totalSunMinutes": 0,
+          "longestWindow": null,
+          "intervals": [],
+          "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+          "current": {
+            "at": "2026-12-19T18:54:47.743Z",
+            "state": "down",
+            "altitudeDeg": -86.505,
+            "azimuthDeg": 2.69,
+            "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+            "nextTransitionTo": "shade",
+            "message": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction."
+          },
+          "skyPathCount": 146,
+          "skyPathMaxAltitudeDeg": 39.649,
+          "skyPathAltitudeAtSolarNoonDeg": {
+            "at": "2026-12-20T06:50:00.000Z",
+            "altitudeDeg": 39.649,
+            "azimuthDeg": 178.711,
+            "state": "shade"
+          }
+        },
+        "apiPostReload": {
+          "date": "2026-12-20",
+          "timezone": "Asia/Kolkata",
+          "computedAt": "2026-12-19T18:54:53.021Z",
+          "sunrise": "2026-12-20T01:45:02.577Z",
+          "sunset": "2026-12-20T12:03:36.327Z",
+          "solarNoon": "2026-12-20T06:54:19.232Z",
+          "daylightMinutes": 618.56,
+          "obstructionElevationDeg": 65.772,
+          "totalSunMinutes": 0,
+          "longestWindow": null,
+          "intervals": [],
+          "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+          "current": {
+            "at": "2026-12-19T18:54:53.021Z",
+            "state": "down",
+            "altitudeDeg": -86.504,
+            "azimuthDeg": 3.02,
+            "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+            "nextTransitionTo": "shade",
+            "message": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction."
+          },
+          "skyPathCount": 146,
+          "skyPathMaxAltitudeDeg": 39.649,
+          "skyPathAltitudeAtSolarNoonDeg": {
+            "at": "2026-12-20T06:50:00.000Z",
+            "altitudeDeg": 39.649,
+            "azimuthDeg": 178.711,
+            "state": "shade"
+          }
+        },
+        "apiRestored": {
+          "date": "2026-12-20",
+          "timezone": "Asia/Kolkata",
+          "computedAt": "2026-12-19T18:54:57.749Z",
+          "sunrise": "2026-12-20T01:45:02.577Z",
+          "sunset": "2026-12-20T12:03:36.327Z",
+          "solarNoon": "2026-12-20T06:54:19.232Z",
+          "daylightMinutes": 618.56,
+          "obstructionElevationDeg": 33.69,
+          "totalSunMinutes": 104.5,
+          "longestWindow": {
+            "start": "2026-12-20T05:09:49.687Z",
+            "end": "2026-12-20T06:54:19.687Z",
+            "durationMinutes": 104.5
+          },
+          "intervals": [
+            {
+              "start": "2026-12-20T05:09:49.687Z",
+              "end": "2026-12-20T06:54:19.687Z",
+              "durationMinutes": 104.5
+            }
+          ],
+          "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+          "current": {
+            "at": "2026-12-19T18:54:57.749Z",
+            "state": "down",
+            "altitudeDeg": -86.503,
+            "azimuthDeg": 3.316,
+            "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+            "nextTransitionTo": "shade",
+            "message": "Sun is down. First sun window: 10:39 AM–12:24 PM."
+          },
+          "skyPathCount": 146,
+          "skyPathMaxAltitudeDeg": 39.649,
+          "skyPathAltitudeAtSolarNoonDeg": {
+            "at": "2026-12-20T06:50:00.000Z",
+            "altitudeDeg": 39.649,
+            "azimuthDeg": 178.711,
+            "state": "sun"
+          }
+        }
+      },
+      "chartChanged": true,
+      "timelineChanged": true
+    }
+  },
+  "api": {
+    "spotsBefore": [
+      {
+        "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+        "name": "East balcony",
+        "cityLabel": "Jaipur",
+        "latitude": 26.9124,
+        "longitude": 75.7873,
+        "timezone": "Asia/Kolkata",
+        "facingAzimuthDeg": 90,
+        "obstructionDistanceM": 18,
+        "obstructionHeightM": 12,
+        "createdAt": "2026-12-19T18:08:09.874Z",
+        "updatedAt": "2026-12-19T18:49:25.129Z"
+      },
+      {
+        "spotId": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+        "name": "West balcony",
+        "cityLabel": "Jaipur",
+        "latitude": 26.9124,
+        "longitude": 75.7873,
+        "timezone": "Asia/Kolkata",
+        "facingAzimuthDeg": 270,
+        "obstructionDistanceM": 18,
+        "obstructionHeightM": 12,
+        "createdAt": "2026-12-19T18:08:10.058Z",
+        "updatedAt": "2026-12-19T18:08:10.058Z"
+      }
+    ],
+    "rawFetches": 9,
+    "eastWinter": {
+      "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+      "date": "2026-12-20",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:53:17.948Z",
+      "sunrise": "2026-12-20T01:45:02.577Z",
+      "sunset": "2026-12-20T12:03:36.327Z",
+      "solarNoon": "2026-12-20T06:54:19.232Z",
+      "daylightMinutes": 618.56,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 104.5,
+      "longestWindow": {
+        "start": "2026-12-20T05:09:49.687Z",
+        "end": "2026-12-20T06:54:19.687Z",
+        "durationMinutes": 104.5
+      },
+      "intervals": [
+        {
+          "start": "2026-12-20T05:09:49.687Z",
+          "end": "2026-12-20T06:54:19.687Z",
+          "durationMinutes": 104.5
+        }
+      ],
+      "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+      "current": {
+        "at": "2026-12-19T18:53:17.948Z",
+        "state": "down",
+        "altitudeDeg": -86.504,
+        "azimuthDeg": 357.059,
+        "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+        "nextTransitionTo": "shade",
+        "message": "Sun is down. First sun window: 10:39 AM–12:24 PM."
+      },
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 39.649,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2026-12-20T06:50:00.000Z",
+        "altitudeDeg": 39.649,
+        "azimuthDeg": 178.711,
+        "state": "sun"
+      }
+    },
+    "westWinter": {
+      "spotId": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+      "date": "2026-12-20",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:53:18.052Z",
+      "sunrise": "2026-12-20T01:45:02.577Z",
+      "sunset": "2026-12-20T12:03:36.327Z",
+      "solarNoon": "2026-12-20T06:54:19.232Z",
+      "daylightMinutes": 618.56,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 104.49,
+      "longestWindow": {
+        "start": "2026-12-20T06:54:19.687Z",
+        "end": "2026-12-20T08:38:48.984Z",
+        "durationMinutes": 104.49
+      },
+      "intervals": [
+        {
+          "start": "2026-12-20T06:54:19.687Z",
+          "end": "2026-12-20T08:38:48.984Z",
+          "durationMinutes": 104.49
+        }
+      ],
+      "advice": "Sun is down. First sun window: 12:24 PM–2:08 PM.",
+      "current": {
+        "at": "2026-12-19T18:53:18.052Z",
+        "state": "down",
+        "altitudeDeg": -86.504,
+        "azimuthDeg": 357.065,
+        "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+        "nextTransitionTo": "shade",
+        "message": "Sun is down. First sun window: 12:24 PM–2:08 PM."
+      },
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 39.649,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2026-12-20T06:50:00.000Z",
+        "altitudeDeg": 39.649,
+        "azimuthDeg": 178.711,
+        "state": "shade"
+      }
+    },
+    "eastSummer": {
+      "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+      "date": "2027-06-21",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:53:53.006Z",
+      "sunrise": "2027-06-21T00:07:40.312Z",
+      "sunset": "2027-06-21T13:49:29.531Z",
+      "solarNoon": "2027-06-21T06:58:34.741Z",
+      "daylightMinutes": 821.82,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 251.02,
+      "longestWindow": {
+        "start": "2027-06-21T02:47:33.984Z",
+        "end": "2027-06-21T06:58:34.921Z",
+        "durationMinutes": 251.02
+      },
+      "intervals": [
+        {
+          "start": "2027-06-21T02:47:33.984Z",
+          "end": "2027-06-21T06:58:34.921Z",
+          "durationMinutes": 251.02
+        }
+      ],
+      "advice": "Best window on Mon, 21 Jun: 8:17 AM–12:28 PM (4 h 11 min).",
+      "current": null,
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 86.51,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2027-06-21T07:00:00.000Z",
+        "altitudeDeg": 86.51,
+        "azimuthDeg": 185.361,
+        "state": "shade"
+      }
+    },
+    "westSummer": {
+      "spotId": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+      "date": "2027-06-21",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:54:07.151Z",
+      "sunrise": "2027-06-21T00:07:40.312Z",
+      "sunset": "2027-06-21T13:49:29.531Z",
+      "solarNoon": "2027-06-21T06:58:34.741Z",
+      "daylightMinutes": 821.82,
+      "obstructionElevationDeg": 33.69,
+      "totalSunMinutes": 251.02,
+      "longestWindow": {
+        "start": "2027-06-21T06:58:34.921Z",
+        "end": "2027-06-21T11:09:35.859Z",
+        "durationMinutes": 251.02
+      },
+      "intervals": [
+        {
+          "start": "2027-06-21T06:58:34.921Z",
+          "end": "2027-06-21T11:09:35.859Z",
+          "durationMinutes": 251.02
+        }
+      ],
+      "advice": "Best window on Mon, 21 Jun: 12:28 PM–4:39 PM (4 h 11 min).",
+      "current": null,
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 86.51,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2027-06-21T07:00:00.000Z",
+        "altitudeDeg": 86.51,
+        "azimuthDeg": 185.361,
+        "state": "sun"
+      }
+    },
+    "northTest": {
+      "spotId": "1461740a-5dd2-49f9-8ded-590af1edaddd",
+      "date": "2026-12-20",
+      "timezone": "Asia/Kolkata",
+      "computedAt": "2026-12-19T18:54:35.551Z",
+      "sunrise": "2026-12-20T01:45:02.577Z",
+      "sunset": "2026-12-20T12:03:36.327Z",
+      "solarNoon": "2026-12-20T06:54:19.232Z",
+      "daylightMinutes": 618.56,
+      "obstructionElevationDeg": 26.565,
+      "totalSunMinutes": 0,
+      "longestWindow": null,
+      "intervals": [],
+      "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+      "current": {
+        "at": "2026-12-19T18:54:35.551Z",
+        "state": "down",
+        "altitudeDeg": -86.507,
+        "azimuthDeg": 1.926,
+        "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+        "nextTransitionTo": "shade",
+        "message": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction."
+      },
+      "skyPathCount": 146,
+      "skyPathMaxAltitudeDeg": 39.649,
+      "skyPathAltitudeAtSolarNoonDeg": {
+        "at": "2026-12-20T06:50:00.000Z",
+        "altitudeDeg": 39.649,
+        "azimuthDeg": 178.711,
+        "state": "shade"
+      }
+    }
+  },
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "httpErrors": []
+  },
+  "screenshots": [
+    {
+      "file": "docs/screenshots/desktop-home.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 245668
+    },
+    {
+      "file": "docs/screenshots/sky-chart.png",
+      "width": 528,
+      "height": 442,
+      "bytes": 33465
+    },
+    {
+      "file": "docs/screenshots/compare.png",
+      "width": 944,
+      "height": 587,
+      "bytes": 72134
+    },
+    {
+      "file": "docs/screenshots/mobile-home.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 129137
+    },
+    {
+      "file": "qa-artifacts/mobile-360.png",
+      "width": 360,
+      "height": 800,
+      "bytes": 123582
+    }
+  ],
+  "artifacts": {
+    "resultsJson": "qa-artifacts/qa-results.json",
+    "evidenceJson": "docs/screenshots/qa/qa-evidence.json",
+    "evidenceMd": "docs/screenshots/qa/qa-evidence.md"
+  },
+  "preconditions": {
+    "at": "2026-12-19T18:53:09.593Z",
+    "removedStaleNorthTest": [],
+    "resetDemoSpots": [],
+    "demoPresent": {
+      "East balcony": true,
+      "West balcony": true
+    },
+    "spotCountBefore": 2,
+    "error": null
+  },
+  "cleanup": {
+    "at": "2026-12-19T18:55:04.368Z",
+    "deletedNorth": [],
+    "restoredEast": {
+      "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+      "alreadyBaseline": true
+    },
+    "finalSpots": [
+      {
+        "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+        "name": "East balcony",
+        "facingAzimuthDeg": 90,
+        "obstructionDistanceM": 18,
+        "obstructionHeightM": 12
+      },
+      {
+        "spotId": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+        "name": "West balcony",
+        "facingAzimuthDeg": 270,
+        "obstructionDistanceM": 18,
+        "obstructionHeightM": 12
+      }
+    ],
+    "errors": [],
+    "notes": [
+      "final spot names: East balcony, West balcony"
+    ]
+  },
+  "phaseErrors": [],
+  "a11y": {
+    "contrast": [
+      {
+        "id": "status-heading",
+        "note": "[data-testid=\"status-heading\"]",
+        "text": "Sun is down",
+        "tag": "h2",
+        "fontSize": 40,
+        "fontWeight": 600,
+        "largeText": true,
+        "fg": "rgb(244, 239, 229)",
+        "opacity": 1,
+        "fgEffective": "rgb(244, 239, 229)",
+        "bg": "rgb(38, 53, 64)",
+        "bgSource": "status-band",
+        "hasBgImage": true,
+        "bgCandidates": 3,
+        "ratio": 11,
+        "threshold": 3,
+        "meetsAA": true
+      },
+      {
+        "id": "advice-text",
+        "note": "[data-testid=\"advice-text\"]",
+        "text": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+        "tag": "p",
+        "fontSize": 14.5,
+        "fontWeight": 400,
+        "largeText": false,
+        "fg": "rgb(244, 239, 229)",
+        "opacity": 0.9,
+        "fgEffective": "rgb(223, 220, 213)",
+        "bg": "rgb(38, 53, 64)",
+        "bgSource": "status-band",
+        "hasBgImage": true,
+        "bgCandidates": 3,
+        "ratio": 9.24,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "total-sun",
+        "note": "[data-testid=\"total-sun\"]",
+        "text": "1 h 45 min of direct sun",
+        "tag": "span",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(244, 239, 229)",
+        "opacity": 1,
+        "fgEffective": "rgb(244, 239, 229)",
+        "bg": "rgb(71, 79, 78)",
+        "bgSource": "span",
+        "hasBgImage": true,
+        "bgCandidates": 3,
+        "ratio": 7.36,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "add-spot-button",
+        "note": "[data-testid=\"add-spot\"]",
+        "text": "Add spot",
+        "tag": "button",
+        "fontSize": 13.5,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(31, 41, 51)",
+        "opacity": 1,
+        "fgEffective": "rgb(31, 41, 51)",
+        "bg": "rgb(246, 213, 154)",
+        "bgSource": "add-spot",
+        "hasBgImage": false,
+        "bgCandidates": 1,
+        "ratio": 10.47,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "today-button",
+        "note": "[data-testid=\"today-button\"]",
+        "text": "Today",
+        "tag": "button",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(31, 41, 51)",
+        "opacity": 1,
+        "fgEffective": "rgb(31, 41, 51)",
+        "bg": "rgb(248, 233, 204)",
+        "bgSource": "today-button",
+        "hasBgImage": false,
+        "bgCandidates": 1,
+        "ratio": 12.31,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "date-input",
+        "note": "[data-testid=\"date-input\"]",
+        "text": "",
+        "tag": "input",
+        "fontSize": 13,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(31, 41, 51)",
+        "opacity": 1,
+        "fgEffective": "rgb(31, 41, 51)",
+        "bg": "rgb(251, 248, 241)",
+        "bgSource": "date-input",
+        "hasBgImage": false,
+        "bgCandidates": 1,
+        "ratio": 13.91,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "muted-tagline",
+        "note": "header tagline (muted text)",
+        "text": "When winter sun finds your spot",
+        "tag": "p",
+        "fontSize": 13.5,
+        "fontWeight": 400,
+        "largeText": false,
+        "fg": "rgb(85, 97, 106)",
+        "opacity": 1,
+        "fgEffective": "rgb(85, 97, 106)",
+        "bg": "rgb(243, 239, 229)",
+        "bgSource": "header",
+        "hasBgImage": true,
+        "bgCandidates": 2,
+        "ratio": 5.52,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "chip-1",
+        "note": "rounded chip/badge",
+        "text": "Today",
+        "tag": "button",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(31, 41, 51)",
+        "opacity": 1,
+        "fgEffective": "rgb(31, 41, 51)",
+        "bg": "rgb(248, 233, 204)",
+        "bgSource": "today-button",
+        "hasBgImage": false,
+        "bgCandidates": 1,
+        "ratio": 12.31,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "chip-2",
+        "note": "rounded chip/badge",
+        "text": "Clear-sky estimate",
+        "tag": "span",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(85, 97, 106)",
+        "opacity": 1,
+        "fgEffective": "rgb(85, 97, 106)",
+        "bg": "rgb(248, 244, 235)",
+        "bgSource": "span",
+        "hasBgImage": true,
+        "bgCandidates": 1,
+        "ratio": 5.78,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "chip-3",
+        "note": "rounded chip/badge",
+        "text": "East · 90°",
+        "tag": "span",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(53, 66, 76)",
+        "opacity": 1,
+        "fgEffective": "rgb(53, 66, 76)",
+        "bg": "rgb(254, 249, 239)",
+        "bgSource": "span",
+        "hasBgImage": true,
+        "bgCandidates": 2,
+        "ratio": 9.82,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "chip-4",
+        "note": "rounded chip/badge",
+        "text": "Wall 34°",
+        "tag": "span",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(53, 66, 76)",
+        "opacity": 1,
+        "fgEffective": "rgb(53, 66, 76)",
+        "bg": "rgb(254, 249, 239)",
+        "bgSource": "span",
+        "hasBgImage": true,
+        "bgCandidates": 2,
+        "ratio": 9.82,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "chip-5",
+        "note": "rounded chip/badge",
+        "text": "West · 270°",
+        "tag": "span",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(53, 66, 76)",
+        "opacity": 1,
+        "fgEffective": "rgb(53, 66, 76)",
+        "bg": "rgb(254, 251, 246)",
+        "bgSource": "span",
+        "hasBgImage": false,
+        "bgCandidates": 1,
+        "ratio": 10.01,
+        "threshold": 4.5,
+        "meetsAA": true
+      },
+      {
+        "id": "chip-6",
+        "note": "rounded chip/badge",
+        "text": "1 h 45 min of direct sun",
+        "tag": "span",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "largeText": false,
+        "fg": "rgb(244, 239, 229)",
+        "opacity": 1,
+        "fgEffective": "rgb(244, 239, 229)",
+        "bg": "rgb(71, 79, 78)",
+        "bgSource": "span",
+        "hasBgImage": true,
+        "bgCandidates": 3,
+        "ratio": 7.36,
+        "threshold": 4.5,
+        "meetsAA": true
+      }
+    ],
+    "pageAudit": {
+      "controlsCount": 9,
+      "unnamedControls": [],
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "dhoop."
+        },
+        {
+          "tag": "h2",
+          "text": "Your spots"
+        },
+        {
+          "tag": "h2",
+          "text": "Sun is down"
+        },
+        {
+          "tag": "h3",
+          "text": "Where the sun travels"
+        },
+        {
+          "tag": "h3",
+          "text": "Sun windows"
+        },
+        {
+          "tag": "h2",
+          "text": "Compare two spots"
+        },
+        {
+          "tag": "h3",
+          "text": "East balcony"
+        },
+        {
+          "tag": "h4",
+          "text": "ALL SUN WINDOWS 1"
+        },
+        {
+          "tag": "h3",
+          "text": "West balcony"
+        },
+        {
+          "tag": "h4",
+          "text": "ALL SUN WINDOWS 1"
+        },
+        {
+          "tag": "h3",
+          "text": ""
+        },
+        {
+          "tag": "h3",
+          "text": ""
+        },
+        {
+          "tag": "h3",
+          "text": ""
+        },
+        {
+          "tag": "h3",
+          "text": ""
+        },
+        {
+          "tag": "h3",
+          "text": ""
+        }
+      ],
+      "landmarks": {
+        "header": true,
+        "main": true,
+        "nav": true,
+        "footer": true
+      },
+      "mainCount": 1,
+      "imgsWithoutAlt": 0,
+      "htmlLang": "en",
+      "title": "Dhoop — When winter sun finds your spot",
+      "svgsWithoutName": 0
+    },
+    "tabTraversal": {
+      "stops": 9,
+      "seenKeys": {
+        "app-shell": 0,
+        "date-prev": 1,
+        "date-input": 2,
+        "date-next": 6,
+        "today-button": 7,
+        "add-spot": 8
+      },
+      "requiredStops": {
+        "date-input": {
+          "key": "date-input",
+          "own": "date-input",
+          "closest": "date-input",
+          "tag": "input",
+          "type": "date",
+          "name": "Date to calculate: Sunday, 20 December 2026",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        "date-next": {
+          "key": "date-next",
+          "own": "date-next",
+          "closest": "date-next",
+          "tag": "button",
+          "type": "button",
+          "name": "Next day",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        "date-prev": {
+          "key": "date-prev",
+          "own": "date-prev",
+          "closest": "date-prev",
+          "tag": "button",
+          "type": "button",
+          "name": "Previous day",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        "today-button": {
+          "key": "today-button",
+          "own": "today-button",
+          "closest": "today-button",
+          "tag": "button",
+          "type": "button",
+          "name": "Today",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        "add-spot": {
+          "key": "add-spot",
+          "own": "add-spot",
+          "closest": "add-spot",
+          "tag": "button",
+          "type": "button",
+          "name": "Add spot",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        }
+      },
+      "log": [
+        {
+          "key": "app-shell",
+          "own": null,
+          "closest": "app-shell",
+          "tag": "a",
+          "type": null,
+          "name": "Skip to content",
+          "outline": "solid 2px rgb(246, 213, 154)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        {
+          "key": "date-prev",
+          "own": "date-prev",
+          "closest": "date-prev",
+          "tag": "button",
+          "type": "button",
+          "name": "Previous day",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        {
+          "key": "date-input",
+          "own": "date-input",
+          "closest": "date-input",
+          "tag": "input",
+          "type": "date",
+          "name": "Date to calculate: Sunday, 20 December 2026",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        {
+          "key": "date-input",
+          "own": "date-input",
+          "closest": "date-input",
+          "tag": "input",
+          "type": "date",
+          "name": "Date to calculate: Sunday, 20 December 2026",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        {
+          "key": "date-input",
+          "own": "date-input",
+          "closest": "date-input",
+          "tag": "input",
+          "type": "date",
+          "name": "Date to calculate: Sunday, 20 December 2026",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        {
+          "key": "date-input",
+          "own": "date-input",
+          "closest": "date-input",
+          "tag": "input",
+          "type": "date",
+          "name": "Date to calculate: Sunday, 20 December 2026",
+          "outline": "none 3px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": false
+        },
+        {
+          "key": "date-next",
+          "own": "date-next",
+          "closest": "date-next",
+          "tag": "button",
+          "type": "button",
+          "name": "Next day",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        {
+          "key": "today-button",
+          "own": "today-button",
+          "closest": "today-button",
+          "tag": "button",
+          "type": "button",
+          "name": "Today",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        },
+        {
+          "key": "add-spot",
+          "own": "add-spot",
+          "closest": "add-spot",
+          "tag": "button",
+          "type": "button",
+          "name": "Add spot",
+          "outline": "solid 2px rgb(31, 41, 51)",
+          "boxShadow": "none",
+          "parentOutlineVisible": false,
+          "focusVisible": true
+        }
+      ]
+    },
+    "focusTrap": {
+      "stops": 30,
+      "escaped": [],
+      "names": [
+        "editor-city",
+        "editor-cityLabel",
+        "editor-advanced-toggle",
+        "editor-facing",
+        "editor-facing-slider",
+        "Face North (0° from north)",
+        "Face East (90° from north)",
+        "Face South (180° from north)",
+        "Face West (270° from north)",
+        "editor-distance",
+        "editor-distance-slider",
+        "editor-height",
+        "editor-height-slider",
+        "editor-cancel",
+        "editor-save",
+        "editor-close",
+        "editor-name"
+      ]
+    },
+    "editor": {
+      "controls": [
+        {
+          "testid": "editor-name",
+          "tag": "input",
+          "type": "text",
+          "label": "Spot name",
+          "labelSource": "label",
+          "placeholder": "e.g. East balcony"
+        },
+        {
+          "testid": "editor-city",
+          "tag": "select",
+          "type": "select",
+          "label": "City",
+          "labelSource": "label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-cityLabel",
+          "tag": "input",
+          "type": "text",
+          "label": "Area label OPTIONAL",
+          "labelSource": "label",
+          "placeholder": "e.g. Jaipur"
+        },
+        {
+          "testid": "editor-latitude",
+          "tag": "input",
+          "type": "number",
+          "label": "Latitude",
+          "labelSource": "label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-longitude",
+          "tag": "input",
+          "type": "number",
+          "label": "Longitude",
+          "labelSource": "label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-timezone",
+          "tag": "input",
+          "type": "text",
+          "label": "IANA time zone",
+          "labelSource": "label",
+          "placeholder": "e.g. Asia/Kolkata"
+        },
+        {
+          "testid": "editor-facing",
+          "tag": "input",
+          "type": "number",
+          "label": "Facing direction",
+          "labelSource": "label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-facing-slider",
+          "tag": "input",
+          "type": "range",
+          "label": "Facing direction slider",
+          "labelSource": "aria-label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-distance",
+          "tag": "input",
+          "type": "number",
+          "label": "Distance to the opposite wall",
+          "labelSource": "label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-distance-slider",
+          "tag": "input",
+          "type": "range",
+          "label": "Distance to the opposite wall slider",
+          "labelSource": "aria-label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-height",
+          "tag": "input",
+          "type": "number",
+          "label": "Opposite wall height",
+          "labelSource": "label",
+          "placeholder": null
+        },
+        {
+          "testid": "editor-height-slider",
+          "tag": "input",
+          "type": "range",
+          "label": "Opposite wall height slider",
+          "labelSource": "aria-label",
+          "placeholder": null
+        }
+      ],
+      "buttons": [
+        {
+          "testid": "editor-close",
+          "name": "Close editor"
+        },
+        {
+          "testid": "editor-advanced-toggle",
+          "name": "Advanced coordinates 26.9124, 75.7873 · Asia/Kolkata"
+        },
+        {
+          "testid": null,
+          "name": "Face North (0° from north)"
+        },
+        {
+          "testid": null,
+          "name": "Face East (90° from north)"
+        },
+        {
+          "testid": null,
+          "name": "Face South (180° from north)"
+        },
+        {
+          "testid": null,
+          "name": "Face West (270° from north)"
+        },
+        {
+          "testid": "editor-cancel",
+          "name": "Cancel"
+        },
+        {
+          "testid": "editor-save",
+          "name": "Save spot"
+        }
+      ]
+    },
+    "reducedMotion": {
+      "prefersReduced": true,
+      "marker": {
+        "animationName": "none",
+        "animationDuration": "1e-06s",
+        "animationIterationCount": "1",
+        "transitionDuration": "1e-06s",
+        "transitionProperty": "all"
+      },
+      "activeLongAnimations": []
+    }
+  },
+  "viewportMetrics": {
+    "desktop1440": {
+      "scrollY": 0,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "statusHeading": {
+        "top": 128,
+        "bottom": 170,
+        "left": 437,
+        "right": 1231,
+        "width": 794,
+        "height": 42,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      },
+      "statusBand": {
+        "top": 79,
+        "bottom": 254,
+        "left": 412,
+        "right": 1356,
+        "width": 944,
+        "height": 175,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      },
+      "skyChart": {
+        "top": 358,
+        "bottom": 625,
+        "left": 433,
+        "right": 919,
+        "width": 486,
+        "height": 267,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      },
+      "timeline": {
+        "top": 391,
+        "bottom": 475,
+        "left": 977,
+        "right": 1335,
+        "width": 358,
+        "height": 84,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      },
+      "advice": {
+        "top": 177,
+        "bottom": 199,
+        "left": 437,
+        "right": 1111,
+        "width": 674,
+        "height": 21,
+        "visibleFraction": 1,
+        "vw": 1440,
+        "vh": 900
+      },
+      "clippedText": []
+    },
+    "mobile390": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollY": 0,
+      "visible": {
+        "status-band": true,
+        "status-heading": true,
+        "advice-text": true,
+        "total-sun": true,
+        "sky-chart": true,
+        "day-timeline": true,
+        "sun-windows": true
+      },
+      "clippedText": [],
+      "touchTargets": {
+        "date-prev": {
+          "width": 44,
+          "height": 44
+        },
+        "date-next": {
+          "width": 44,
+          "height": 44
+        },
+        "today-button": {
+          "width": 68,
+          "height": 44
+        },
+        "date-input": {
+          "width": 184,
+          "height": 44
+        },
+        "add-spot": {
+          "width": 118.7,
+          "height": 44
+        },
+        "spot-card": {
+          "width": 252,
+          "height": 117
+        }
+      }
+    },
+    "mobile360": {
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "innerWidth": 360,
+      "innerHeight": 800,
+      "clippedText": [],
+      "screenshot": "qa-artifacts/mobile-360.png"
+    }
+  },
+  "summary": {
+    "result": "pass",
+    "checks": {
+      "total": 187,
+      "passed": 187,
+      "failed": 0,
+      "advisories": 0
+    },
+    "eastWinter": {
+      "ui": {
+        "status": "Sun is down",
+        "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+        "totalText": "1 h 45 min of direct sun",
+        "totalMinutes": 105,
+        "longestText": "Longest window 10:39 AM – 12:24 PM · 1 h 45 min",
+        "longestMinutes": 105,
+        "windowsText": "10:39 AM – 12:24 PM · 1 h 45 min",
+        "windowsRows": {
+          "count": 1,
+          "mode": "semantic-rows",
+          "sample": [
+            "10:39 AM – 12:24 PM · 1 h 45 min"
+          ]
+        },
+        "dateValue": "2026-12-20"
+      },
+      "server": {
+        "totalSunMinutes": 104.5,
+        "longestWindow": {
+          "start": "2026-12-20T05:09:49.687Z",
+          "end": "2026-12-20T06:54:19.687Z",
+          "durationMinutes": 104.5
+        },
+        "intervals": [
+          {
+            "start": "2026-12-20T05:09:49.687Z",
+            "end": "2026-12-20T06:54:19.687Z",
+            "durationMinutes": 104.5
+          }
+        ],
+        "solarNoonLocal": "12:24 PM",
+        "sunriseLocal": "7:15 AM",
+        "sunsetLocal": "5:33 PM",
+        "obstructionElevationDeg": 33.69,
+        "skyPathMaxAltitudeDeg": 39.649,
+        "skyPathAltitudeAtSolarNoonDeg": {
+          "at": "2026-12-20T06:50:00.000Z",
+          "altitudeDeg": 39.649,
+          "azimuthDeg": 178.711,
+          "state": "sun"
+        }
+      }
+    },
+    "westWinter": {
+      "ui": {
+        "status": "Sun is down",
+        "advice": "Sun is down. First sun window: 12:24 PM–2:08 PM.",
+        "totalText": "1 h 45 min of direct sun",
+        "totalMinutes": 105,
+        "longestText": "Longest window 12:24 PM – 2:08 PM · 1 h 45 min",
+        "longestMinutes": 105,
+        "windowsText": "12:24 PM – 2:08 PM · 1 h 45 min",
+        "windowsRows": {
+          "count": 1,
+          "mode": "semantic-rows",
+          "sample": [
+            "12:24 PM – 2:08 PM · 1 h 45 min"
+          ]
+        },
+        "dateValue": "2026-12-20"
+      },
+      "server": {
+        "totalSunMinutes": 104.49,
+        "longestWindow": {
+          "start": "2026-12-20T06:54:19.687Z",
+          "end": "2026-12-20T08:38:48.984Z",
+          "durationMinutes": 104.49
+        },
+        "intervals": [
+          {
+            "start": "2026-12-20T06:54:19.687Z",
+            "end": "2026-12-20T08:38:48.984Z",
+            "durationMinutes": 104.49
+          }
+        ],
+        "solarNoonLocal": "12:24 PM",
+        "sunriseLocal": "7:15 AM",
+        "sunsetLocal": "5:33 PM",
+        "obstructionElevationDeg": 33.69,
+        "skyPathMaxAltitudeDeg": 39.649,
+        "skyPathAltitudeAtSolarNoonDeg": {
+          "at": "2026-12-20T06:50:00.000Z",
+          "altitudeDeg": 39.649,
+          "azimuthDeg": 178.711,
+          "state": "shade"
+        }
+      }
+    },
+    "eastSummer": {
+      "ui": {
+        "status": "Sun on this date",
+        "advice": "Best window on Mon, 21 Jun: 8:17 AM–12:28 PM (4 h 11 min).",
+        "totalText": "4 h 11 min of direct sun",
+        "totalMinutes": 251,
+        "longestText": "Longest window 8:17 AM – 12:28 PM · 4 h 11 min",
+        "longestMinutes": 251,
+        "windowsText": "8:17 AM – 12:28 PM · 4 h 11 min",
+        "windowsRows": {
+          "count": 1,
+          "mode": "semantic-rows",
+          "sample": [
+            "8:17 AM – 12:28 PM · 4 h 11 min"
+          ]
+        },
+        "dateValue": "2027-06-21"
+      },
+      "server": {
+        "totalSunMinutes": 251.02,
+        "longestWindow": {
+          "start": "2027-06-21T02:47:33.984Z",
+          "end": "2027-06-21T06:58:34.921Z",
+          "durationMinutes": 251.02
+        },
+        "intervals": [
+          {
+            "start": "2027-06-21T02:47:33.984Z",
+            "end": "2027-06-21T06:58:34.921Z",
+            "durationMinutes": 251.02
+          }
+        ],
+        "solarNoonLocal": "12:28 PM",
+        "sunriseLocal": "5:37 AM",
+        "sunsetLocal": "7:19 PM",
+        "obstructionElevationDeg": 33.69,
+        "skyPathMaxAltitudeDeg": 86.51,
+        "skyPathAltitudeAtSolarNoonDeg": {
+          "at": "2027-06-21T07:00:00.000Z",
+          "altitudeDeg": 86.51,
+          "azimuthDeg": 185.361,
+          "state": "shade"
+        }
+      }
+    },
+    "westSummer": {
+      "ui": {
+        "status": "Sun on this date",
+        "advice": "Best window on Mon, 21 Jun: 12:28 PM–4:39 PM (4 h 11 min).",
+        "totalText": "4 h 11 min of direct sun",
+        "totalMinutes": 251,
+        "longestText": "Longest window 12:28 PM – 4:39 PM · 4 h 11 min",
+        "longestMinutes": 251,
+        "windowsText": "12:28 PM – 4:39 PM · 4 h 11 min",
+        "windowsRows": {
+          "count": 1,
+          "mode": "semantic-rows",
+          "sample": [
+            "12:28 PM – 4:39 PM · 4 h 11 min"
+          ]
+        },
+        "dateValue": "2027-06-21"
+      },
+      "server": {
+        "totalSunMinutes": 251.02,
+        "longestWindow": {
+          "start": "2027-06-21T06:58:34.921Z",
+          "end": "2027-06-21T11:09:35.859Z",
+          "durationMinutes": 251.02
+        },
+        "intervals": [
+          {
+            "start": "2027-06-21T06:58:34.921Z",
+            "end": "2027-06-21T11:09:35.859Z",
+            "durationMinutes": 251.02
+          }
+        ],
+        "solarNoonLocal": "12:28 PM",
+        "sunriseLocal": "5:37 AM",
+        "sunsetLocal": "7:19 PM",
+        "obstructionElevationDeg": 33.69,
+        "skyPathMaxAltitudeDeg": 86.51,
+        "skyPathAltitudeAtSolarNoonDeg": {
+          "at": "2027-06-21T07:00:00.000Z",
+          "altitudeDeg": 86.51,
+          "azimuthDeg": 185.361,
+          "state": "sun"
+        }
+      }
+    },
+    "northTest": {
+      "spotId": "1461740a-5dd2-49f9-8ded-590af1edaddd",
+      "ui": {
+        "status": "Sun is down",
+        "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+        "totalText": "0 min of direct sun",
+        "totalMinutes": 0,
+        "longestText": "No sun window",
+        "windowsText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed parts of the sky path show that daylight.",
+        "windowsRows": {
+          "count": 0,
+          "mode": "empty-state",
+          "sample": [],
+          "emptyText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed part"
+        },
+        "dateValue": "2026-12-20"
+      },
+      "previewText": "Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 0 min of direct sun No direct sun on this date. OPPOSITE WALL 26.6° above horizon LONGEST WINDOW No sun window WINDOWS 0 windows Preview only — your draft isn’t saved yet. Uses the date selected in the header.",
+      "savedSpot": {
+        "facingAzimuthDeg": 0,
+        "obstructionDistanceM": 10,
+        "obstructionHeightM": 5,
+        "latitude": 26.9124,
+        "longitude": 75.7873,
+        "timezone": "Asia/Kolkata",
+        "cityLabel": "Jaipur"
+      },
+      "server": {
+        "totalSunMinutes": 0,
+        "longestWindow": null,
+        "intervals": [],
+        "solarNoonLocal": "12:24 PM",
+        "sunriseLocal": "7:15 AM",
+        "sunsetLocal": "5:33 PM",
+        "obstructionElevationDeg": 26.565,
+        "skyPathMaxAltitudeDeg": 39.649,
+        "skyPathAltitudeAtSolarNoonDeg": {
+          "at": "2026-12-20T06:50:00.000Z",
+          "altitudeDeg": 39.649,
+          "azimuthDeg": 178.711,
+          "state": "shade"
+        }
+      }
+    },
+    "eastEdit": {
+      "baselineMinutes": 105,
+      "previewBefore": "Preview for Sun, 20 Dec 2026: 1 h 45 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 1 h 45 min of direct sun 10:39 AM – 12:24 PM · 1 h 45 min OPPOSITE WALL 33.7° above horizon LONGEST WINDOW 1 h 45 min WINDOWS 1 window Preview only — your draft isn’t saved yet. Uses the date selected in the header.",
+      "previewAfter": "Preview for Sun, 20 Dec 2026: 0 min of direct sun. LIVE PREVIEW Sun, 20 Dec 2026 · IST LIVE 0 min of direct sun No direct sun on this date. OPPOSITE WALL 65.8° above horizon LONGEST WINDOW No sun window WINDOWS 0 windows Preview only — your draft isn’t saved yet. Uses the date selected in the header.",
+      "postEdit": {
+        "status": "Sun is down",
+        "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+        "totalText": "0 min of direct sun",
+        "totalMinutes": 0,
+        "longestText": "No sun window",
+        "windowsText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed parts of the sky path show that daylight.",
+        "windowsRows": {
+          "count": 0,
+          "mode": "empty-state",
+          "sample": [],
+          "emptyText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed part"
+        },
+        "dateValue": "2026-12-20"
+      },
+      "postReload": {
+        "status": "Sun is down",
+        "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+        "totalText": "0 min of direct sun",
+        "totalMinutes": 0,
+        "windowsText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed parts of the sky path show that daylight.",
+        "windowsRows": {
+          "count": 0,
+          "mode": "empty-state",
+          "sample": [],
+          "emptyText": "No direct sun windows on this date. The sun stays below the horizon, or this spot’s facing and the wall opposite keep direct sun off it all day. The dashed part"
+        }
+      },
+      "restored": {
+        "status": "Sun is down",
+        "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+        "totalText": "1 h 45 min of direct sun",
+        "totalMinutes": 105,
+        "windowsText": "10:39 AM – 12:24 PM · 1 h 45 min",
+        "windowsRows": {
+          "count": 1,
+          "mode": "semantic-rows",
+          "sample": [
+            "10:39 AM – 12:24 PM · 1 h 45 min"
+          ]
+        }
+      },
+      "editedSpot": {
+        "apiPostEdit": {
+          "date": "2026-12-20",
+          "timezone": "Asia/Kolkata",
+          "computedAt": "2026-12-19T18:54:47.743Z",
+          "sunrise": "2026-12-20T01:45:02.577Z",
+          "sunset": "2026-12-20T12:03:36.327Z",
+          "solarNoon": "2026-12-20T06:54:19.232Z",
+          "daylightMinutes": 618.56,
+          "obstructionElevationDeg": 65.772,
+          "totalSunMinutes": 0,
+          "longestWindow": null,
+          "intervals": [],
+          "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+          "current": {
+            "at": "2026-12-19T18:54:47.743Z",
+            "state": "down",
+            "altitudeDeg": -86.505,
+            "azimuthDeg": 2.69,
+            "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+            "nextTransitionTo": "shade",
+            "message": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction."
+          },
+          "skyPathCount": 146,
+          "skyPathMaxAltitudeDeg": 39.649,
+          "skyPathAltitudeAtSolarNoonDeg": {
+            "at": "2026-12-20T06:50:00.000Z",
+            "altitudeDeg": 39.649,
+            "azimuthDeg": 178.711,
+            "state": "shade"
+          }
+        },
+        "apiPostReload": {
+          "date": "2026-12-20",
+          "timezone": "Asia/Kolkata",
+          "computedAt": "2026-12-19T18:54:53.021Z",
+          "sunrise": "2026-12-20T01:45:02.577Z",
+          "sunset": "2026-12-20T12:03:36.327Z",
+          "solarNoon": "2026-12-20T06:54:19.232Z",
+          "daylightMinutes": 618.56,
+          "obstructionElevationDeg": 65.772,
+          "totalSunMinutes": 0,
+          "longestWindow": null,
+          "intervals": [],
+          "advice": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction.",
+          "current": {
+            "at": "2026-12-19T18:54:53.021Z",
+            "state": "down",
+            "altitudeDeg": -86.504,
+            "azimuthDeg": 3.02,
+            "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+            "nextTransitionTo": "shade",
+            "message": "No direct sun reaches this spot on Sun, 20 Dec. Try a south- or west-facing spot or lower the obstruction."
+          },
+          "skyPathCount": 146,
+          "skyPathMaxAltitudeDeg": 39.649,
+          "skyPathAltitudeAtSolarNoonDeg": {
+            "at": "2026-12-20T06:50:00.000Z",
+            "altitudeDeg": 39.649,
+            "azimuthDeg": 178.711,
+            "state": "shade"
+          }
+        },
+        "apiRestored": {
+          "date": "2026-12-20",
+          "timezone": "Asia/Kolkata",
+          "computedAt": "2026-12-19T18:54:57.749Z",
+          "sunrise": "2026-12-20T01:45:02.577Z",
+          "sunset": "2026-12-20T12:03:36.327Z",
+          "solarNoon": "2026-12-20T06:54:19.232Z",
+          "daylightMinutes": 618.56,
+          "obstructionElevationDeg": 33.69,
+          "totalSunMinutes": 104.5,
+          "longestWindow": {
+            "start": "2026-12-20T05:09:49.687Z",
+            "end": "2026-12-20T06:54:19.687Z",
+            "durationMinutes": 104.5
+          },
+          "intervals": [
+            {
+              "start": "2026-12-20T05:09:49.687Z",
+              "end": "2026-12-20T06:54:19.687Z",
+              "durationMinutes": 104.5
+            }
+          ],
+          "advice": "Sun is down. First sun window: 10:39 AM–12:24 PM.",
+          "current": {
+            "at": "2026-12-19T18:54:57.749Z",
+            "state": "down",
+            "altitudeDeg": -86.503,
+            "azimuthDeg": 3.316,
+            "nextTransitionAt": "2026-12-20T01:45:02.577Z",
+            "nextTransitionTo": "shade",
+            "message": "Sun is down. First sun window: 10:39 AM–12:24 PM."
+          },
+          "skyPathCount": 146,
+          "skyPathMaxAltitudeDeg": 39.649,
+          "skyPathAltitudeAtSolarNoonDeg": {
+            "at": "2026-12-20T06:50:00.000Z",
+            "altitudeDeg": 39.649,
+            "azimuthDeg": 178.711,
+            "state": "sun"
+          }
+        }
+      }
+    },
+    "compare": {
+      "a": {
+        "label": "East balcony",
+        "tag": "select",
+        "value": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+        "fields": {
+          "compare-status": {
+            "exists": true,
+            "visible": true,
+            "text": "Sun is down"
+          },
+          "compare-total": {
+            "exists": true,
+            "visible": true,
+            "text": "1 h 45 min of direct sun"
+          },
+          "compare-longest": {
+            "exists": true,
+            "visible": true,
+            "text": "10:39 AM – 12:24 PM · 1 h 45 min"
+          },
+          "compare-windows": {
+            "exists": true,
+            "visible": true,
+            "text": "10:39 AM – 12:24 PM · 1 h 45 min"
+          }
+        },
+        "bar": {
+          "tag": "div",
+          "role": null,
+          "width": 425,
+          "height": 10,
+          "parentWidth": 427,
+          "parentTag": "div",
+          "parentDisplay": "block",
+          "childCount": 0,
+          "mode": "fill-in-parent",
+          "fillWidth": 425,
+          "trackWidth": 427,
+          "fraction": 0.995,
+          "inlineWidth": "100%",
+          "ariaValueNow": null,
+          "ariaValueMax": null,
+          "background": "rgba(0, 0, 0, 0)",
+          "exists": true,
+          "visible": true
+        }
+      },
+      "b": {
+        "label": "West balcony",
+        "tag": "select",
+        "value": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+        "fields": {
+          "compare-status": {
+            "exists": true,
+            "visible": true,
+            "text": "Sun is down"
+          },
+          "compare-total": {
+            "exists": true,
+            "visible": true,
+            "text": "1 h 45 min of direct sun"
+          },
+          "compare-longest": {
+            "exists": true,
+            "visible": true,
+            "text": "12:24 PM – 2:08 PM · 1 h 45 min"
+          },
+          "compare-windows": {
+            "exists": true,
+            "visible": true,
+            "text": "12:24 PM – 2:08 PM · 1 h 45 min"
+          }
+        },
+        "bar": {
+          "tag": "div",
+          "role": null,
+          "width": 425,
+          "height": 10,
+          "parentWidth": 427,
+          "parentTag": "div",
+          "parentDisplay": "block",
+          "childCount": 0,
+          "mode": "fill-in-parent",
+          "fillWidth": 425,
+          "trackWidth": 427,
+          "fraction": 0.995,
+          "inlineWidth": "99.99%",
+          "ariaValueNow": null,
+          "ariaValueMax": null,
+          "background": "rgba(0, 0, 0, 0)",
+          "exists": true,
+          "visible": true
+        }
+      },
+      "totalA": 105,
+      "totalB": 105
+    },
+    "screenshots": [
+      {
+        "file": "docs/screenshots/desktop-home.png",
+        "width": 1440,
+        "height": 900,
+        "bytes": 245668
+      },
+      {
+        "file": "docs/screenshots/sky-chart.png",
+        "width": 528,
+        "height": 442,
+        "bytes": 33465
+      },
+      {
+        "file": "docs/screenshots/compare.png",
+        "width": 944,
+        "height": 587,
+        "bytes": 72134
+      },
+      {
+        "file": "docs/screenshots/mobile-home.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 129137
+      },
+      {
+        "file": "qa-artifacts/mobile-360.png",
+        "width": 360,
+        "height": 800,
+        "bytes": 123582
+      }
+    ],
+    "cleanup": {
+      "at": "2026-12-19T18:55:04.368Z",
+      "deletedNorth": [],
+      "restoredEast": {
+        "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+        "alreadyBaseline": true
+      },
+      "finalSpots": [
+        {
+          "spotId": "d1e3b64d-8f33-4bd1-819b-0b6dd4323778",
+          "name": "East balcony",
+          "facingAzimuthDeg": 90,
+          "obstructionDistanceM": 18,
+          "obstructionHeightM": 12
+        },
+        {
+          "spotId": "ae5d4e7d-b9ea-4c27-ba2e-64f3e09ab247",
+          "name": "West balcony",
+          "facingAzimuthDeg": 270,
+          "obstructionDistanceM": 18,
+          "obstructionHeightM": 12
+        }
+      ],
+      "errors": [],
+      "notes": [
+        "final spot names: East balcony, West balcony"
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Dhoop — clear-sky sun windows for balconies, terraces and benches.
+  One public Lambda Function URL (Hono API + single-file SPA) and one on-demand
+  DynamoDB table. Deploy to ap-south-1 via the project-root template.yaml copy
+  (scripts/build.sh copies this file there); CodeUri is relative to the project root.
+
+Resources:
+  # Single on-demand table. Items mirror the shared Spot contract:
+  # partition key spotId (S); all numbers stored as DynamoDB N by DocumentClient.
+  DhoopSpotsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: DhoopSpots
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: spotId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: spotId
+          KeyType: HASH
+      Tags:
+        - Key: Project
+          Value: Dhoop
+    # Keep the table (and saved spots) if the stack is ever deleted or replaced.
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+
+  # Explicit log group so retention is bounded to 14 days. Lambda otherwise
+  # auto-creates /aws/lambda/<function-name> with never-expiring logs.
+  DhoopFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/dhoop-api
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: Dhoop
+
+  DhoopFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: DhoopFunctionLogGroup
+    Properties:
+      FunctionName: dhoop-api
+      Description: Dhoop API + single-file SPA (Hono bundled with esbuild, self-contained CJS)
+      # Canonical template lives at infra/template.yaml; scripts/build.sh copies
+      # it to project-root template.yaml, so build/lambda resolves to
+      # <project>/build/lambda/index.cjs produced by scripts/build-lambda.mjs.
+      CodeUri: build/lambda
+      Handler: index.handler
+      Runtime: nodejs22.x
+      Architectures:
+        - arm64
+      MemorySize: 512
+      Timeout: 10
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref DhoopSpotsTable
+          LOG_LEVEL: info
+      # Least-privilege inline policy: only the DynamoDB actions the repository
+      # uses, only on this table (no DynamoDBCrudPolicy extras).
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:UpdateItem
+                - dynamodb:DeleteItem
+                - dynamodb:Query
+                - dynamodb:Scan
+              Resource: !GetAtt DhoopSpotsTable.Arn
+      # Public HTTPS endpoint (no API Gateway, no auth). Same-origin app, so no CORS needed.
+      FunctionUrlConfig:
+        AuthType: NONE
+      Tags:
+        Project: Dhoop
+
+Outputs:
+  LiveUrl:
+    Description: Public HTTPS Function URL for the Dhoop app (used by seed/smoke/QA)
+    Value: !GetAtt DhoopFunctionUrl.FunctionUrl
+  StackName:
+    Description: CloudFormation stack name
+    Value: !Ref AWS::StackName
+  TableName:
+    Description: DynamoDB table holding saved spots
+    Value: !Ref DhoopSpotsTable
+  Region:
+    Description: Region the stack is deployed in
+    Value: !Ref AWS::Region
+  FunctionName:
+    Description: Lambda function name
+    Value: !Ref DhoopFunction

@@ -1,0 +1,20 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "dhoop"
+region = "ap-south-1"
+resolve_s3 = true
+
+[default.build.parameters]
+template_file = "template.yaml"
+region = "ap-south-1"
+
+[default.deploy.parameters]
+stack_name = "dhoop"
+region = "ap-south-1"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = false
+fail_on_empty_changeset = false
+s3_prefix = "dhoop"
+tags = "project=dhoop"
